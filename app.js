@@ -22,12 +22,37 @@ const link=(u,n,c='source')=>'<a class="'+c+'" href="'+esc(u)+'" target="_blank"
 const name=x=>x.n==='森林热搜 Forest Trending'?'森林热搜':x.n;
 const find=id=>games.find(x=>x.id===id);
 const modes=['全部','网页试玩','试玩版','下载','Steam','测试申请','资讯'];
-const topics=['全部专题','腾讯决赛','腾讯获奖','腾讯参赛自述','上海入围','Agentland','Vol.5','Vol.6','Tryll Jam','B站视频','小红书主页'];
+const topics=['全部专题',...Object.values(eventsData).flatMap(e=>e.topics),...socialFilters];
 const cats=['全部','模拟经营','角色扮演','推理解谜','策略卡牌','陪伴养成','社交派对','创意实验','其他'];
-const tabs=['游戏库','网页试玩','赛事专题'];
-const defaults={tab:'游戏库',cat:'全部',topic:'全部专题',mode:'全部',kind:'全部',q:'',sort:''};
+const tabs=['游戏库','网页试玩','赛事专题','资料站'];
+const defaults={tab:'游戏库',cat:'全部',topic:'全部专题',mode:'全部',kind:'全部',ai:'全部',genre:'全部',shelf:'推荐',media:'',q:'',sort:''};
 const kinds=['全部','核心','交互','扩展','待核'];
-const options={tab:[...tabs,'我的收藏'],cat:cats,topic:topics,mode:modes,kind:kinds,sort:['','name','date']};
+const options={tab:[...tabs,'我的收藏'],cat:cats,topic:topics,mode:modes,kind:kinds,sort:['','name','date'],ai:['全部',...aiFacets],genre:['全部',...genres],shelf:shelves};
+const resourceTab=()=>state.tab==='资料站';
+const eventTab=()=>state.tab==='赛事专题';
+const mediaSet=s=>s.media.split(',').filter(Boolean);
+function toggleMedia(s,t){
+ const a=new Set(mediaSet(s));if(a.has(t))a.delete(t);else a.add(t);s.media=[...a].join(',');
+}
+function resetTopic(s){
+ if(s.tab==='赛事专题'&&!eventFor(s.topic))s.topic='腾讯决赛';
+}
+function entries(x){
+ const bv=x.vid[0]?.[3],b=profile(x,'B站'),r=profile(x,'小红书');
+ const item=(u,txt,cls,desc)=>'<a target="_blank" rel="noopener noreferrer" class="'+cls+'" href="'+esc(u)+'" title="'+esc(desc)+'" aria-label="'+esc(x.n+' · '+desc)+'">'+txt+'</a>';
+ return '<div class="media">'+
+ (bv?item(bv,'B站<span>视频</span> '+x.vid.length,'bv','观看首条视频，详情内有全部视频'):b?item(b,'B站主页','bv','打开 B 站主页'):item(searchFor(x,true),'搜 B站','lookup','在 B 站搜索'))+
+ (r?item(r,'小红书主页','red','打开小红书作者主页'):item(searchFor(x,false),'搜小红书','lookup','在小红书搜索'))+
+ (x.home?item(x.home,'官网','official','前往'+x.homeType):'')+'</div>';
+}
+function badges(x){
+ const special=x.tag.includes('腾讯决赛')?'腾讯 2026':x.tag.includes('腾讯 2025 决赛')?'腾讯 2025':x.tag.includes('腾讯参赛自述')?'2026 自述':x.tag.includes('上海入围')?'上海 2026':x.tag.find(t=>t.startsWith('Vol.'))||x.tag.find(t=>['Tryll Jam','Agentland'].includes(t));
+ const award=x.tag.some(t=>t.startsWith('获奖')||t.includes('创作奖'));
+ const gameplay=x.facets.find(t=>!aiFacets.includes(t)),mechanic=x.facets.find(t=>aiFacets.includes(t));
+ const extra=[mechanic,gameplay].filter(Boolean);
+ return '<div class="badges"><span class="tag">'+x.cat+'</span>'+extra.map(t=>'<span class="tag facet">'+t+'</span>').join('')+
+ (special?'<span class="tag '+(award?'prize':'eventtag')+'">'+special+(award?' 获奖':'')+'</span>':'')+'</div>';
+}
 const dlg=$('#panel'), favkey='isle-favs-v1';
 let saved=new Set(),memoryOnly=false;
 try{saved=new Set(JSON.parse(localStorage.getItem(favkey)||'[]').filter(find))}catch{memoryOnly=true}
@@ -38,6 +63,9 @@ function syncInputs(){
 function readUrl(){
  const p=new URLSearchParams(location.search);state={...defaults};
  for(const k in options)if(options[k].includes(p.get(k)))state[k]=p.get(k);
+ state.media=(p.get('media')||'').split(',').filter(m=>socialFilters.includes(m)).join(',');
+ if(socialFilters.includes(state.topic)){state.media=[...new Set([...mediaSet(state),state.topic])].join(',');state.topic=defaults.topic}
+ resetTopic(state);
  state.q=(p.get('q')||'').slice(0,100);syncInputs();
 }
 function makeUrl(game=''){
@@ -50,24 +78,25 @@ function announce(msg){
  const node=$('#toast');(dlg.open?dlg:document.body).append(node);
  node.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>node.textContent='',2300);
 }
-function resetNav(tab){
- state={...defaults,tab};$('#cats').scrollLeft=0;syncInputs();update();window.scrollTo(0,0);
+function resetNav(tab,topic=defaults.topic){
+ state={...defaults,tab,topic};resetTopic(state);$('#cats').scrollLeft=0;syncInputs();update();window.scrollTo(0,0);
 }
 function matchTopic(x,t){
  if(t==='全部专题')return true;
+ if(t==='腾讯 2025 获奖')return x.tag.includes('2025 AI 玩法创作奖');
  if(t==='腾讯获奖')return x.tag.some(a=>a.startsWith('获奖'));
- if(t==='B站视频')return x.vid.length>0;
- if(t==='小红书主页')return x.acc.some(a=>a[0].startsWith('小红书'));
+ if(socialFilters.includes(t))return hasMedia(x,t);
  return x.tag.includes(t);
 }
 function selectList(s){
  let z=games.filter(x=>{
   if(s.tab==='我的收藏'&&!saved.has(x.id))return false;
   if(s.tab==='网页试玩'&&x.mode!=='网页试玩')return false;
-  if(s.tab==='赛事专题'&&!x.tag.some(t=>['腾讯决赛','腾讯参赛自述','上海入围','Tryll Jam','Vol.5','Vol.6'].includes(t)))return false;
+  if(!mediaSet(s).every(m=>hasMedia(x,m)))return false;
+  if([s.ai,s.genre].some(t=>t!=='全部'&&!x.facets.includes(t)))return false;
   if(s.mode!=='全部'&&s.mode!==x.channel||s.kind!=='全部'&&s.kind!==x.kind||s.cat!=='全部'&&s.cat!==x.cat||!matchTopic(x,s.topic))return false;
   if(s.q.trim()){
-   let hay=[x.n,x.dev,x.desc,x.cat,x.short,x.mode,x.kind,...x.tag,...x.vid.flat()].join(' ').toLowerCase();
+   let hay=[x.n,x.alias,x.dev,x.desc,x.cat,x.short,x.mode,x.kind,x.home,...x.facets,...x.tag,...x.tag.map(label),...x.vid.flat(),...x.acc.flat(),...socialFilters.filter(t=>hasMedia(x,t))].join(' ').toLowerCase();
    if(!s.q.trim().toLowerCase().split(/\s+/).every(q=>hay.includes(q)))return false;
   }
   return true;
@@ -77,29 +106,66 @@ function selectList(s){
  return z;
 }
 function bookmark(x){return '<button class="save '+(saved.has(x.id)?'on':'')+'" aria-label="'+(saved.has(x.id)?'取消收藏':'收藏')+esc(x.n)+'" aria-pressed="'+saved.has(x.id)+'" data-save="'+x.id+'">'+icon('heart')+'</button>'}
+const thumb=x=>'thumbs/'+x.id+(x.ext||'.webp');
 function card(x){
  const type=x.channel, web=type==='网页试玩';
  let ico=web?'globe':type==='下载'?'download':type==='资讯'?'info':type==='试玩版'?'play':'arrow';
- return '<article data-id="'+x.id+'"><figure>'+(x.pic?'<img loading="lazy" decoding="async" src="thumbs/'+x.id+'.webp" alt="'+esc(name(x))+' 画面">':'<img class="empty" src="assets/logo.svg" alt="暂无画面">')+(x.pick?'<span class="flag">'+icon('star')+'精选</span>':'')+'</figure>'+bookmark(x)+'<div class="info"><h3><a href="'+esc(makeUrl(x.id))+'" data-game="'+x.id+'">'+esc(name(x))+'</a></h3><p>'+esc(x.short)+'</p><div class="cardfoot"><span class="tag">'+x.cat+'</span><span class="mode '+(web?'web':type==='资讯'?'view':type==='测试申请'?'test':'')+'">'+icon(ico)+esc(x.mode)+'</span></div></div></article>';
+ return '<article data-id="'+x.id+'"><figure>'+(x.pic?'<img loading="lazy" decoding="async" src="'+thumb(x)+'" alt="'+esc(name(x))+' 画面">':'<img class="empty" src="assets/logo.svg" alt="暂无画面">')+(x.pick?'<span class="flag">'+icon('star')+'精选</span>':'')+'</figure>'+bookmark(x)+'<div class="info"><h3><a href="'+esc(makeUrl(x.id))+'" data-game="'+x.id+'">'+esc(name(x))+'</a></h3><p>'+esc(x.short)+'</p>'+badges(x)+entries(x)+'<div class="cardfoot"><small>AI '+x.kind+'</small><span class="mode '+(web?'web':type==='资讯'?'view':type==='测试申请'?'test':'')+'">'+icon(ico)+esc(x.mode)+'</span></div></div></article>';
 }
 function renderCards(){
  html('#cards',matches.slice(0,shown).map(card).join('')||'<div class="noresults"><img src="assets/logo.svg" alt=""><h3>'+(state.tab==='我的收藏'&&!saved.size?'还没有收藏游戏':'没有找到匹配的游戏')+'</h3>'+(state.tab==='我的收藏'&&!saved.size?'点击卡片上的爱心，把想玩的游戏留在这台设备上。':'试试其他关键词，或清除当前筛选。')+'<button class="outline" data-tab="游戏库">返回游戏库</button></div>');
  html('#more',matches.length>shown?'<button class="outline" data-more>加载更多　'+shown+' / '+matches.length+'</button>':'');
 }
+function pill(k,t,labelText=t,on=state[k]===t){
+ return '<button data-choice="'+k+'" data-value="'+esc(t)+'" class="pill '+(on?'on':'')+'" aria-pressed="'+on+'">'+esc(labelText)+'</button>';
+}
+function renderEvent(){
+ const e=eventsData[eventFor(state.topic)];
+ const labels=['决赛作品','获奖作品','参赛自述'];
+ const choices=e.topics.length===1?'':'<div class="subtopics">'+e.topics.map((t,i)=>pill('topic',t,(t==='Agentland'?'全部作品':t.startsWith('Vol.')?t:labels[i])+' '+games.filter(x=>matchTopic(x,t)).length)).join('')+'</div>';
+ return '<section class="eventbox"><div><h3>'+e.title+'</h3><p>'+(state.topic==='腾讯参赛自述'?e.self:e.desc)+'</p></div><div class="refs">'+e.links.map(([l,u])=>link(u,l,'link')).join('')+'</div>'+choices+'</section>';
+}
+function renderResources(){
+ const words=state.q.trim().toLowerCase().split(/\s+/);
+ matches=resources.filter(([i,n,d,links,t,id])=>(!state.q.trim()&&state.shelf==='推荐'?i!==4:state.shelf==='推荐'||shelves[i]===state.shelf)&&words.every(w=>[n,d,shelves[i],...links.flat(),t,id?find(id).alias:''].join(' ').toLowerCase().includes(w)));
+ html('#title',icon('globe')+(state.q?'搜索结果':'资料导航')+'<span class="count">'+matches.length+'</span>');
+ html('#cats',shelves.map(t=>pill('shelf',t,t==='推荐'&&state.q?'全部资料':t)).join(''));
+ html('#context','');html('#more','');html('#active','');
+ html('#cards',matches.map(([i,n,d,links,t,id])=>{
+  const g=find(id);
+  return '<section class="resource shelf'+i+'"><div class="over">'+(g?.pic?'<img alt="" loading="lazy" src="'+thumb(g)+'">':icon(['','pad','star','info','globe'][i]))+shelves[i]+'</div><h3>'+esc(n)+'</h3><p>'+esc(d)+'</p><div class="refs">'+links.map(([l,u])=>link(u,esc(l),'link')).join('')+'</div>'+
+   (t?'<button data-event="'+t+'">浏览 '+games.filter(x=>matchTopic(x,t)).length+' 款作品 →</button>':g?'<button data-game="'+id+'">查看游戏详情 →</button>':'')+'</section>'
+ }).join('')||'<div class="noresults">此栏目下没有相关资料。<button class="outline" data-tab="资料站">查看推荐</button></div>');
+ $('#status').textContent=matches.length+' 条资料';
+}
 function render(){
- matches=selectList(state);
+ const res=resourceTab(),ev=eventTab();
+ document.body.classList.toggle('resources',res);document.body.classList.toggle('events',ev);
+ $('#q').placeholder=res?'搜索机构、赛事、访谈、官网…':'搜索游戏、玩法、开发者…';
+ $('#q').setAttribute('aria-label',$('#q').placeholder);
+ $('h1').textContent=res?'AI 游戏资料站':ev?'赛事与作品集':'发现 AI 原生游戏';
+ html('#summary',res?'机构 · 赛事 · 访谈 · '+games.filter(x=>x.home).length+' 个官网':ev?'按赛季与期次查作品和出处':summary);
  html('#nav',tabs.map(x=>'<button data-tab="'+x+'" class="'+(state.tab===x?'on':'')+'">'+x+'</button>').join(''));
  html('#saved',icon('heart')+'我的收藏'+(saved.size?' '+saved.size:''));$('#saved').classList.toggle('on',state.tab==='我的收藏');
+ if(res)return renderResources();
+ matches=selectList(state);
  const title=state.q?'搜索结果':state.tab==='游戏库'?'探索游戏':state.tab;
  html('#title',icon('grid')+title+'<span class="count">'+matches.length+'</span>');
- const events=state.tab==='赛事专题',key=events?'topic':'cat',list=events?topics.slice(0,5).concat(topics.slice(6,9)):cats;
- const oldPos=$('#cats').scrollLeft;html('#cats',list.map(t=>'<button data-choice="'+key+'" data-value="'+t+'" class="pill '+(state[key]===t?'on':'')+'">'+t+'</button>').join(''));
- $('#cats').scrollLeft=oldPos;let applied=['mode','kind','topic','cat'].filter(k=>state[k]!==defaults[k]&&(k!==key||!list.includes(state[k])));
- html('#filter',icon('filter')+'筛选'+(applied.length?' '+applied.length:''));
- $('#filter').classList.toggle('on',Boolean(applied.length));
- let notes=applied.map(k=>'<button data-clear="'+k+'">'+state[k]+' ×</button>').join('');
- if(state.tab==='赛事专题'&&!applied.length)notes+='<small>赛事名单与开发者自述分列，参赛不代表已发行。</small>';
- if(state.tab==='网页试玩')notes+='<small>部分网页游戏需要键盘或横屏操作，请留意详情中的设备提示。</small>';
+ const pos=$('#cats').scrollLeft;
+ html('#cats',ev?Object.entries(eventsData).map(([group,e])=>pill('topic',e.topics[0],group,e.topics.includes(state.topic))).join(''):cats.map(t=>pill('cat',t)).join(''));
+ $('#cats').scrollLeft=pos;
+ const current=mediaSet(state);
+ const quick=socialFilters.map(t=>pill('media',t,label(t),current.includes(t))).join('');
+ const scroll=$('.quick')?.scrollLeft||0;
+ html('#context',(ev?renderEvent():'')+'<div class="quick"><b>资料</b>'+quick+'<small>可多选 · 灰色搜索入口不计入</small></div>');
+ $('.quick').scrollLeft=scroll;
+ const applied=['mode','kind','ai','genre',ev?'cat':'topic'].filter(k=>state[k]!==defaults[k]);
+ const amount=applied.length+current.length;
+ html('#filter',icon('filter')+'筛选'+(amount?' '+amount:''));
+ $('#filter').classList.toggle('on',Boolean(amount));
+ let notes=applied.map(k=>'<button data-clear="'+k+'">'+label(state[k])+' ×</button>').join('');
+ if(amount||(!ev&&state.cat!=='全部'))notes+='<button data-reset>清空筛选</button>';
+ if(state.tab==='网页试玩')notes+='<small>部分网页游戏需要键盘、登录或横屏操作。</small>';
  if(state.tab==='我的收藏'&&saved.size)notes+='<small>收藏仅保存在当前浏览器。</small>';
  html('#active',notes);
  $('#status').textContent=matches.length+' 款游戏';
@@ -131,10 +197,14 @@ function dismiss(){
  dlg.close();previousFocus?.focus?.({preventScroll:true});
 }
 function sourceName(u){
+ if(u.includes('/moment/727243'))return 'TapTap 旧名公告';
+ if(u.includes("sohu.com/a/954490343"))return "赛场报道";
+ if(sourceTitles[u])return sourceTitles[u];
  const host=new URL(u).hostname;
  return host.includes('steampowered')?'Steam 商店':host.includes('taptap')?'TapTap 作品页':host.includes('playkit')?(u.includes('collection')?'Agentland 本期作品':u.endsWith('/games')?'Agentland 作品库':'Agentland 作品页'):host.includes('zjideas')?'赛事入围公示':host.includes('geekpark')?'获奖报道':host.includes('donews')?'获奖名单':host.includes('yystv')?'游研社现场报道':host==='itch.io'?'Jam 参赛名单':host.endsWith('.itch.io')?'itch.io 作品页':host.replace('www.','');
 }
 function guide(x){
+ if(x.id==='g161')return '官网可能要求登录或邀请码，开放状态以项目方公告为准。';
  if(x.mode==='网页试玩')return (x.play.includes('playkit')?'在作品页选择「免下载试玩」。':'将前往作者提供的网页。')+'网页试玩不一定支持触控，微信内无法运行时可复制体验网址到电脑浏览器。';
  if(x.channel==='Steam'||x.mode==='Steam Demo')return '在电脑上用 Steam 打开。'+(x.mode==='Steam 免费'?'本体免费，游戏内可能有付费内容。':x.mode==='Steam Demo'?'这是试玩版入口。':'价格、设备与地区支持以商店为准。');
  if(x.mode==='TapTap Demo')return '前往 TapTap 查看支持的设备与客户端。部分 Demo 只支持电脑。';
@@ -148,28 +218,31 @@ function detail(id,push=true){
  openId=id;
  if(push)history.pushState({internal:true},'',makeUrl(id));
  document.title=x.n+' · 游光岛';
- let body='<div class="tags">'+[x.cat,'AI '+x.kind,...x.tag].map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div><h2>'+esc(x.n)+'</h2><small>'+esc([x.dev,x.date,x.stage].filter(Boolean).join('　·　'))+'</small>';
- if(x.pic)body+='<img class="detailpic" src="thumbs/'+id+'.webp" alt="'+esc(x.n)+'"><div class="caption">'+esc(x.note||'作品画面')+' · '+link(x.links[0],esc(sourceName(x.links[0])),'link')+'</div>';
+ let body='<div class="tags">'+[x.cat,'AI '+x.kind,...x.facets,...x.tag].map(t=>'<span class="tag">'+esc(label(t))+'</span>').join('')+'</div><h2>'+esc(x.n)+'</h2><small>'+esc([x.dev,x.date,x.stage].filter(Boolean).join('　·　'))+'</small>';
+ if(x.alias)body+='<p class="caption">参赛名或别名　'+esc(x.alias)+'</p>';
+ if(x.pic)body+='<img class="detailpic" src="'+thumb(x)+'" alt="'+esc(x.n)+'"><div class="caption">'+esc(x.note||'作品画面')+' · '+link(x.links[0],esc(sourceName(x.links[0])),'link')+'</div>';
  body+='<p>'+esc(x.desc)+'</p><div class="hint">'+guide(x)+'</div>';
- if(x.vid.length)body+='<h3>B 站视频</h3>'+x.vid.map(([day,label,who,u,t])=>link(u,esc(label)+' · '+esc(t)+'<small>'+esc(day+'　'+who)+'</small>')).join('');
+ if(x.home)body+='<h3>'+x.homeType+'</h3>'+link(x.home,esc(new URL(x.home).hostname));
+ if(x.vid.length)body+='<h3>B 站视频</h3>'+x.vid.map(([day,label,who,u,t])=>link(u,esc(label)+' · '+esc(t)+'<small>'+esc([day,who].filter(Boolean).join('　'))+'</small>')).join('');
  if(x.acc.length)body+='<h3>作者动态</h3><div class="chips">'+x.acc.map(([label,u])=>link(u,esc(label),'outline')).join('')+'</div>';
+ body+='<h3>继续搜索</h3><div class="chips">'+link(searchFor(x,true),'搜 B 站','outline')+link(searchFor(x,false),'搜小红书','outline')+'</div><p><small>搜索结果可能含同名内容。作者主页不代表发布过本作笔记，部分平台需要登录。</small></p>';
  body+='<h3>资料来源</h3><div class="chips">'+x.links.map(u=>link(u,esc(sourceName(u)),'outline')).join('')+'</div>';
  if(x.play)body+='<p><button class="link" data-copy="play">'+icon('copy')+'　复制体验网址</button></p>';
  body+='<input id="copyurl" readonly hidden aria-label="长按复制网址">';
- const url=x.play||x.vid[0]?.[3]||x.links[0];
+ const url=x.play||(x.mode==='愿望单'?x.links[0]:x.vid[0]?.[3])||x.links[0];
  const action=x.play?(x.mode==='网页试玩'?'去网页试玩':x.mode==='作品下载'||x.mode==='itch 下载'?'前往下载页':x.mode):x.vid.length?'观看视频':x.mode==='愿望单'?'前往商店':x.mode==='预约'?'查看预约':'查看来源';
  panel('游戏详情',body,x,'<div class="entry"><button data-copy="game" class="outline">'+icon('copy')+' 复制分享链接</button>'+link(url,action,'primary')+'</div>');
 }
 function about(){
- panel('关于游光岛','<h2>AI 游戏图鉴</h2><p>这里收录 2026 年有公开进展的游戏、测试版本和参赛原型。日期对应页面标明的发行、测试、展示或入围节点，不一定是游戏首次曝光的时间。</p><h3>如何挑选</h3><p>「核心」指 AI 的判断、生成或自主行动直接参与玩法。「交互」包括语音输入和评分。「扩展」包含陪伴、可选功能和创作工具。「待核」收录赛事及其他线索，尚不足以确认 AI 机制。</p><p>腾讯 AI 赛道共收到 360 份作品，本站收录了公开决赛名单中的 25 款，另将《人格牌》单列为作者自述参赛项目。'+link('https://www.geekpark.net/news/374686','查看赛后报道','link')+'</p><h3>使用提示</h3><p>本站提供介绍和外部入口，不提供游戏安装包。部分游戏需登录、购买、申请测试权限或自行承担模型费用。收藏只存于当前浏览器。点击外部链接后由目标平台提供服务。</p><h3>图片与反馈</h3><p>游戏名称和画面归各权利人所有。缩略图供介绍和评论，出处见每款游戏详情。站点插画由 AI 生成。发现链接失效、资料错误或图片授权问题，请在 GitHub 留言。</p>'+link('https://github.com/wa1king/youguang-island/issues/new','提交游戏、纠错或联系移除','outline'));
+ panel('关于游光岛','<h2>AI 游戏图鉴</h2><p>这里以 2026 年有公开进展的游戏、测试版本和参赛原型为主，另收录腾讯 2025 年 AI 创作赛道决赛档案。日期对应页面标明的发行、测试、展示或入围节点，不一定是游戏首次曝光的时间。</p><h3>如何挑选</h3><p>「核心」指 AI 的判断、生成或自主行动直接参与玩法。「交互」包括语音输入和评分。「扩展」包含陪伴、可选功能和创作工具。「待核」收录赛事及其他线索，尚不足以确认 AI 机制。</p><p>腾讯 2025 年 AI 创作赛道的 10 款决赛作品已收录。腾讯 2026 年 AI 游戏赛道共收到 360 份作品，本站收录了公开决赛名单中的 25 款，另将《人格牌》单列为作者自述参赛项目。'+link('https://www.geekpark.net/news/374686','查看赛后报道','link')+'</p><h3>资料标记</h3><p>有颜色的入口链接到已收录的视频、作者主页或官网。灰色的搜索链接只用游戏名发起站内检索。未找到直链不等于没有相关内容。玩法标签由编辑根据公开资料归纳。</p><h3>使用提示</h3><p>本站提供介绍和外部入口，不提供游戏安装包。部分游戏需登录、购买、申请测试权限或自行承担模型费用。收藏只存于当前浏览器。点击外部链接后由目标平台提供服务。</p><h3>图片与反馈</h3><p>游戏名称和画面归各权利人所有。缩略图供介绍和评论，出处见每款游戏详情。站点插画由 AI 生成。发现链接失效、资料错误或图片授权问题，请在 GitHub 留言。</p>'+link('https://github.com/wa1king/youguang-island/issues/new','提交游戏、纠错或联系移除','outline'));
 }
 function filters(){
- const groups=[['mode','体验方式',modes],['kind','AI 参与程度',kinds],['topic','来源与专题',topics],['cat','玩法类型',cats]].filter(([k])=>!(state.tab==='网页试玩'&&k==='mode'));
+ const groups=[['media','资料入口 · 同时满足所选条件',socialFilters],['ai','AI 玩法',options.ai],['genre','细分玩法',options.genre],['cat','玩法类型',cats],['mode','体验方式',modes],['kind','AI 参与程度',kinds],['topic','赛事与作品集',topics.filter(t=>!socialFilters.includes(t)&&(!eventTab()||eventFor(t))) ]].filter(([k])=>!(state.tab==='网页试玩'&&k==='mode'));
  const draft={...state};
  function show(){
-  panel('筛选游戏',groups.map(([k,l,arr])=>'<h3>'+l+'</h3><div class="chips">'+arr.map(t=>'<button class="outline '+(t===draft[k]?'on':'')+'" data-draft="'+k+'" data-value="'+t+'">'+t+'</button>').join('')+'</div>').join(''),null,'<div class="entry"><button class="outline" id="clearAll">清空筛选</button><button class="primary" id="apply">查看 '+selectList(draft).length+' 款游戏</button></div>');
-  dlg.querySelectorAll('[data-draft]').forEach(b=>b.onclick=()=>{draft[b.dataset.draft]=b.dataset.value;let top=dlg.scrollTop;show();dlg.scrollTop=top});
-  $('#clearAll').onclick=()=>{groups.forEach(([k])=>draft[k]=defaults[k]);show()};
+  panel('筛选游戏',groups.map(([k,l,arr])=>'<h3>'+l+'</h3><div class="chips">'+arr.map(t=>'<button class="outline '+((k==='media'?mediaSet(draft).includes(t):t===draft[k])?'on':'')+'" data-draft="'+k+'" data-value="'+t+'">'+label(t)+'</button>').join('')+'</div>').join(''),null,'<div class="entry"><button class="outline" id="clearAll">清空筛选</button><button class="primary" id="apply">查看 '+selectList(draft).length+' 款游戏</button></div>');
+  dlg.querySelectorAll('[data-draft]').forEach(b=>b.onclick=()=>{if(b.dataset.draft==='media')toggleMedia(draft,b.dataset.value);else draft[b.dataset.draft]=b.dataset.value;let top=dlg.scrollTop;show();dlg.scrollTop=top});
+  $('#clearAll').onclick=()=>{groups.forEach(([k])=>draft[k]=defaults[k]);if(eventTab())draft.topic=state.topic;show()};
   $('#apply').onclick=()=>{state=draft;dismiss();update()};
  }
  show();
@@ -191,7 +264,13 @@ $('#random').onclick=()=>{
 document.addEventListener('click',async e=>{
  let b=e.target.closest('button,a,article');if(!b)return;let d=b.dataset;
  if(d.tab)resetNav(d.tab);
- if(d.choice){state[d.choice]=d.value;update()}
+ if(d.event)resetNav('赛事专题',d.event);
+ if('reset' in d){state={...defaults,tab:state.tab,q:state.q,sort:state.sort,topic:eventTab()?state.topic:defaults.topic};update()}
+ if(d.choice){
+  if(d.choice==='media')toggleMedia(state,d.value);
+  else state[d.choice]=d.value;
+  update();
+ }
  if(d.clear){state[d.clear]=defaults[d.clear];update()}
  if(d.save)save(d.save,b);
  if(d.id||d.game){
@@ -212,5 +291,5 @@ dlg.onclick=e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.client
 window.addEventListener('popstate',fromLocation);
 document.onkeydown=e=>{if(e.key==='/'&&!dlg.open&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}};
 html('#mag',icon('search'));html('.sort span',icon('sort'));html('#random',icon('dice')+'随机玩玩');html('#about',icon('info'));
-html('#summary','收录 <b>'+games.length+'</b> 款<span>游戏与原型</span> · <b>'+games.filter(x=>x.mode==='网页试玩').length+'</b> 款网页试玩<span>　·　<b>'+games.filter(x=>x.mode.includes('Demo')).length+'</b> 款 Demo</span>');
+const summary='收录 <b>'+games.length+'</b> 款<span>游戏与原型</span> · <b>'+games.filter(x=>x.mode==='网页试玩').length+'</b> 款网页试玩<span>　·　<b>'+games.filter(x=>x.mode.includes('Demo')).length+'</b> 款 Demo</span>';
 fromLocation();

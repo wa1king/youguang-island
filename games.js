@@ -9,7 +9,7 @@ const games = [
   "play": "https://store.steampowered.com/app/2990190/?l=schinese",
   "links": [
    "https://store.steampowered.com/app/2990190/?l=schinese",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "AutoGame",
   "tag": [
@@ -62,7 +62,14 @@ const games = [
   "short": "和你亲手设定的 AI 伙伴一起种田、盖房、探索荒野。",
   "pick": true,
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "home": "https://autogame.ai",
+  "homeType": "团队官网",
+  "facets": [
+   "自主角色",
+   "经营建造",
+   "模拟人生"
+  ]
  },
  {
   "n": "混想局",
@@ -74,7 +81,7 @@ const games = [
   "play": "https://store.steampowered.com/app/4521590/?l=schinese",
   "links": [
    "https://store.steampowered.com/app/4424310/?l=schinese",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "Own It Studio",
   "tag": [
@@ -109,7 +116,12 @@ const games = [
   "short": "用一句话创造英雄，再让他们上场比试。",
   "pick": true,
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "生成技能",
+   "内容生成",
+   "对局博弈"
+  ]
  },
  {
   "n": "杰作前夜",
@@ -136,7 +148,13 @@ const games = [
   "short": "用一场深夜谈话，说服艺术家完成最后的杰作。",
   "pick": true,
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "home": "https://eveofmasterpiece.throughtheglass.art",
+  "homeType": "游戏官网",
+  "facets": [
+   "自由对话",
+   "语言解谜"
+  ]
  },
  {
   "n": "黑箱：无限构筑",
@@ -148,7 +166,7 @@ const games = [
   "play": "https://store.steampowered.com/app/5294350/?l=schinese",
   "links": [
    "https://store.steampowered.com/app/4437020/?l=schinese",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "Meshy Game Studio",
   "tag": [
@@ -183,7 +201,12 @@ const games = [
   "short": "临场设计技能和宠物，在弹幕中验证你的奇思妙想。",
   "pick": true,
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "生成技能",
+   "内容生成",
+   "动作挑战"
+  ]
  },
  {
   "n": "人类饲养指南",
@@ -211,7 +234,12 @@ const games = [
   "short": "给村民送去一束花，看整个村庄的关系发生变化。",
   "pick": true,
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "自主角色",
+   "社交推演",
+   "模拟人生"
+  ]
  },
  {
   "n": "神探夏洛克：暗夜追踪者",
@@ -222,11 +250,14 @@ const games = [
   "mode": "Steam 购买",
   "play": "https://store.steampowered.com/app/3561740/?l=schinese",
   "links": [
-   "https://store.steampowered.com/app/3561740/?l=schinese"
+   "https://store.steampowered.com/app/3561740/?l=schinese",
+   "https://www.taptap.cn/moment/727243057690314875",
+   "https://mp.weixin.qq.com/s/Pzniq47eNR0rM2ruQfs47Q"
   ],
   "dev": "Gamercury",
   "tag": [
-   "Steam"
+   "Steam",
+   "腾讯 2025 决赛"
   ],
   "note": "",
   "vid": [
@@ -253,7 +284,14 @@ const games = [
   "short": "亲自开口询问证人，找出证词中互相矛盾的细节。",
   "pick": true,
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "alias": "福尔摩斯——暗夜追踪者",
+  "home": "https://gamercury.com",
+  "homeType": "游戏官网",
+  "facets": [
+   "自由对话",
+   "调查破案"
+  ]
  },
  {
   "n": "叨叨巫师",
@@ -265,9 +303,9 @@ const games = [
   "play": "https://store.steampowered.com/app/3955960/?l=schinese",
   "links": [
    "https://store.steampowered.com/app/3955960/?l=schinese",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html",
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q",
    "https://www.geekpark.net/news/374686",
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "Spiritx2 Studio",
   "tag": [
@@ -308,7 +346,12 @@ const games = [
   "short": "把咒语大声念出来，在实时卡牌对决中抢先施法。",
   "pick": true,
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "语音互动",
+   "对局博弈",
+   "卡牌构筑"
+  ]
  },
  {
   "n": "绘境：无穹",
@@ -320,7 +363,7 @@ const games = [
   "play": "https://www.taptap.cn/app/983481",
   "links": [
    "https://www.taptap.cn/app/983481",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "",
   "tag": [
@@ -343,7 +386,12 @@ const games = [
   "short": "把空岛变成城镇，和有自己生活的同伴一起经营。",
   "pick": true,
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "自主角色",
+   "动态剧情",
+   "经营建造"
+  ]
  },
  {
   "n": "森林热搜 Forest Trending",
@@ -370,7 +418,11 @@ const games = [
   "short": "一条消息能传多远？在动物小镇里观察流言如何扩散。",
   "pick": true,
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "自主角色",
+   "社交推演"
+  ]
  },
  {
   "n": "Wok Radio",
@@ -396,7 +448,12 @@ const games = [
   "short": "只有玩家看得到点单，必须把食客的要求准确转述给智能电饭锅。",
   "pick": true,
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "语音互动",
+   "指令协作",
+   "餐厅经营"
+  ]
  },
  {
   "n": "亲爱的嫌疑人",
@@ -408,7 +465,7 @@ const games = [
   "play": "https://store.steampowered.com/app/4582720/?l=schinese",
   "links": [
    "https://store.steampowered.com/app/4582720/?l=schinese",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html",
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q",
    "https://www.geekpark.net/news/374686"
   ],
   "dev": "ELEGISTS STUDIO",
@@ -448,7 +505,14 @@ const games = [
   "cat": "推理解谜",
   "short": "写信给嫌疑人，拼出藏在记忆和谎言里的真相。",
   "pic": true,
-  "channel": "测试申请"
+  "channel": "测试申请",
+  "home": "https://elegists.studio/",
+  "homeType": "游戏官网",
+  "facets": [
+   "自由对话",
+   "调查破案",
+   "语言解谜"
+  ]
  },
  {
   "n": "共鸣计划",
@@ -460,7 +524,7 @@ const games = [
   "play": "",
   "links": [
    "https://store.steampowered.com/app/4810230/?l=schinese",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html",
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q",
    "https://www.geekpark.net/news/374686"
   ],
   "dev": "Soul-Made Games",
@@ -484,7 +548,12 @@ const games = [
   "cat": "模拟经营",
   "short": "招募有记忆的乐队成员，把排练和日常经历写成歌。",
   "pic": true,
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "记忆养成",
+   "内容生成",
+   "音乐节奏"
+  ]
  },
  {
   "n": "历史模拟器：崇祯",
@@ -530,7 +599,12 @@ const games = [
   "cat": "模拟经营",
   "short": "重回明末，亲拟诏书，看看群臣将怎样回应。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "自由对话",
+   "自主角色",
+   "历史推演"
+  ]
  },
  {
   "n": "神人猎头公司",
@@ -558,7 +632,10 @@ const games = [
   "short": "从面谈中发现求职者的隐藏天赋，帮他们找到合适的工作。",
   "pick": true,
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "自由对话"
+  ]
  },
  {
   "n": "这也行",
@@ -585,7 +662,11 @@ const games = [
   "short": "把面包店的日用品拼成新道具，想办法打开保险箱。",
   "pick": true,
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "语义判定",
+   "内容生成"
+  ]
  },
  {
   "n": "AI Says",
@@ -609,7 +690,13 @@ const games = [
   "cat": "创意实验",
   "short": "看得见陷阱的你，只能靠聊天指挥看不见陷阱的 AI。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "自由对话",
+   "指令协作",
+   "语言解谜",
+   "动作挑战"
+  ]
  },
  {
   "n": "芽灵小屋",
@@ -621,7 +708,7 @@ const games = [
   "play": "https://store.steampowered.com/app/3872860/?l=schinese",
   "links": [
    "https://store.steampowered.com/app/3872860/?l=schinese",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "Xingzhe Game",
   "tag": [
@@ -644,7 +731,12 @@ const games = [
   "cat": "陪伴养成",
   "short": "从捏一个小人开始，用共同记忆塑造它的性格。",
   "pic": true,
-  "channel": "测试申请"
+  "channel": "测试申请",
+  "facets": [
+   "自由对话",
+   "记忆养成",
+   "模拟人生"
+  ]
  },
  {
   "n": "AI Society",
@@ -668,7 +760,15 @@ const games = [
   "cat": "模拟经营",
   "short": "经营一座小镇或一家游戏公司，看看居民会如何分工。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "home": "https://b8ve.com/",
+  "homeType": "团队官网",
+  "facets": [
+   "自主角色",
+   "社交推演",
+   "经营建造",
+   "模拟人生"
+  ]
  },
  {
   "n": "极寒末日生存模拟器",
@@ -694,7 +794,13 @@ const games = [
   "cat": "角色扮演",
   "short": "极寒公寓里与四位室友分配资源，观察 AI 导演下的信任变化和危机事件。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "自主角色",
+   "动态剧情",
+   "社交推演",
+   "生存逃脱"
+  ]
  },
  {
   "n": "人格牌",
@@ -726,7 +832,14 @@ const games = [
   "cat": "策略卡牌",
   "short": "让你的出牌习惯，变成下一局的特殊能力。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "home": "https://max-1314-qian.github.io/card/",
+  "homeType": "游戏官网",
+  "facets": [
+   "规则变化",
+   "对局博弈",
+   "卡牌构筑"
+  ]
  },
  {
   "n": "寻味餐车",
@@ -752,7 +865,12 @@ const games = [
   "cat": "模拟经营",
   "short": "收集食材交给 AI 组合菜品，再经营像素餐车。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "内容生成",
+   "经营建造",
+   "餐厅经营"
+  ]
  },
  {
   "n": "不问凡尘",
@@ -793,7 +911,11 @@ const games = [
   "cat": "角色扮演",
   "short": "和有各自脾气的修仙者交谈，偶遇一段奇缘。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "自由对话",
+   "修仙养成"
+  ]
  },
  {
   "n": "The Tarot Guide",
@@ -820,7 +942,10 @@ const games = [
   "cat": "角色扮演",
   "short": "改动占卜师的一张牌，悄悄影响男孩的选择。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "动态剧情"
+  ]
  },
  {
   "n": "AgentDontKnow",
@@ -847,7 +972,12 @@ const games = [
   "cat": "推理解谜",
   "short": "为侦探搭档提供线索，三天内拼出案件的完整时间线。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "自由对话",
+   "指令协作",
+   "调查破案"
+  ]
  },
  {
   "n": "Wick, Hold!",
@@ -871,7 +1001,11 @@ const games = [
   "id": "g038",
   "cat": "策略卡牌",
   "short": "五路塔防同时展开，向灯笼伙伴请求支援，把护盾分给关键一路。",
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "指令协作",
+   "塔防策略"
+  ]
  },
  {
   "n": "咒语回廊spell corridor",
@@ -898,7 +1032,13 @@ const games = [
   "cat": "策略卡牌",
   "short": "口述咒语，系统解析意图与风格，再生成对应的施法效果。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "生成技能",
+   "语音互动",
+   "内容生成",
+   "动作挑战"
+  ]
  },
  {
   "n": "Imperium Rebirth",
@@ -923,7 +1063,10 @@ const games = [
   "cat": "模拟经营",
   "short": "直接给三名大臣下达英文指令，观察命令在经济与政治系统里的落实。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "指令协作"
+  ]
  },
  {
   "n": "Now You See It",
@@ -948,7 +1091,12 @@ const games = [
   "cat": "社交派对",
   "short": "边玩牌边用语音和酒客攀谈，每个对手都由 AI 扮演。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "自由对话",
+   "语音互动",
+   "对局博弈"
+  ]
  },
  {
   "n": "Box Tombo",
@@ -973,7 +1121,11 @@ const games = [
   "cat": "角色扮演",
   "short": "与甲虫和招募来的同伴交谈，协调探索、开门与掩护。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "自由对话",
+   "指令协作"
+  ]
  },
  {
   "n": "The Unspoken Titans",
@@ -998,7 +1150,11 @@ const games = [
   "cat": "角色扮演",
   "short": "面对巨人先尝试用文字或语音取得信任，再决定是否需要战斗。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "自由对话",
+   "语音互动"
+  ]
  },
  {
   "n": "Love Is Human?",
@@ -1023,7 +1179,13 @@ const games = [
   "cat": "社交派对",
   "short": "混入恋爱真人秀，和七位 AI 住客建立关系，每晚公开选择。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "自由对话",
+   "自主角色",
+   "社交推演",
+   "恋爱互动"
+  ]
  },
  {
   "n": "LAST LAUGH",
@@ -1048,7 +1210,11 @@ const games = [
   "cat": "社交派对",
   "short": "在限定时间内与蒙面人周旋，设法从谈话中取得关键信息。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "自由对话",
+   "语言解谜"
+  ]
  },
  {
   "n": "No Small Parts",
@@ -1073,7 +1239,10 @@ const games = [
   "cat": "创意实验",
   "short": "用导演提示指挥演员扮演桥梁，帮助老鼠把蛋糕安全送达。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "指令协作"
+  ]
  },
  {
   "n": "Zodiac",
@@ -1098,7 +1267,12 @@ const games = [
   "cat": "策略卡牌",
   "short": "对战十二生肖，敌人在战斗中持续思考、移动和交谈。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "自主角色",
+   "对局博弈",
+   "动作挑战"
+  ]
  },
  {
   "n": "Nightshift",
@@ -1123,7 +1297,11 @@ const games = [
   "cat": "创意实验",
   "short": "观察地图后用语音引导司机 Marcus 选择路线与时机。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "语音互动",
+   "指令协作"
+  ]
  },
  {
   "n": "Good Boy",
@@ -1148,7 +1326,10 @@ const games = [
   "cat": "陪伴养成",
   "short": "用不同说法训练小狗理解命令，测试它能否泛化新表达。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "指令协作"
+  ]
  },
  {
   "n": "That Round Thingy!",
@@ -1173,7 +1354,11 @@ const games = [
   "cat": "角色扮演",
   "short": "你能看见故障，头盔 AI 只知道手册。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "自由对话",
+   "指令协作"
+  ]
  },
  {
   "n": "I am half man",
@@ -1198,7 +1383,10 @@ const games = [
   "cat": "社交派对",
   "short": "和不易集中注意力的另一半协作，完成搬锅、收拾屋子等物理谜题。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "指令协作"
+  ]
  },
  {
   "n": "Simpleminded",
@@ -1223,7 +1411,11 @@ const games = [
   "cat": "推理解谜",
   "short": "通过监控和电话引导被困的 Fud，在倒计时结束前恢复安全设施。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "指令协作",
+   "生存逃脱"
+  ]
  },
  {
   "n": "CloseAI",
@@ -1248,7 +1440,11 @@ const games = [
   "cat": "陪伴养成",
   "short": "扮演手机助手，语音劝说兔子起床应对房租危机。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "自由对话",
+   "语音互动"
+  ]
  },
  {
   "n": "Confess Your Sin: Dante's Inferno",
@@ -1273,7 +1469,11 @@ const games = [
   "cat": "推理解谜",
   "short": "同维吉尔一起调查被拦住的原因，辨认每名守门者隐藏的罪。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "自由对话",
+   "调查破案"
+  ]
  },
  {
   "n": "Gull Friday",
@@ -1298,7 +1498,11 @@ const games = [
   "cat": "模拟经营",
   "short": "向相信你每句话的海鸥服务员交代送茶任务，体验语言误解。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "指令协作",
+   "餐厅经营"
+  ]
  },
  {
   "n": "The Giants Tale",
@@ -1323,7 +1527,11 @@ const games = [
   "cat": "推理解谜",
   "short": "通过和巨人沟通改变心情、探索山谷，影响三个结局。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "自由对话",
+   "动态剧情"
+  ]
  },
  {
   "n": "OathFall",
@@ -1348,7 +1556,11 @@ const games = [
   "cat": "推理解谜",
   "short": "扮演裁判官调查修道院案件，自由询问由本地模型扮演的骑士。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "自由对话",
+   "调查破案"
+  ]
  },
  {
   "n": "Someone needs to stay",
@@ -1373,7 +1585,12 @@ const games = [
   "cat": "推理解谜",
   "short": "与唯一的同伴交流合作，从即将崩塌的设施中脱身。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "自由对话",
+   "指令协作",
+   "生存逃脱"
+  ]
  },
  {
   "n": "SIGNAL LOST: Rover & Dispatch",
@@ -1398,7 +1615,11 @@ const games = [
   "cat": "角色扮演",
   "short": "遥测失联，借无线电与月球车沟通，间接感知月面情况。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "自由对话",
+   "指令协作"
+  ]
  },
  {
   "n": "Puppy Treasure Hunt",
@@ -1423,7 +1644,11 @@ const games = [
   "cat": "陪伴养成",
   "short": "自由指挥本地 AI 小狗搜索六个地标，在时限内寻回三件宝物。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "指令协作",
+   "动作挑战"
+  ]
  },
  {
   "n": "DungeonBox",
@@ -1447,7 +1672,13 @@ const games = [
   "cat": "角色扮演",
   "short": "多人手机提交行动并投票，掷骰后可由 AI 地下城主补全叙述与台词。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "home": "https://dungeonboxgame.com",
+  "homeType": "游戏官网",
+  "facets": [
+   "动态剧情",
+   "跑团冒险"
+  ]
  },
  {
   "n": "Dungeon Stage",
@@ -1471,7 +1702,11 @@ const games = [
   "cat": "角色扮演",
   "short": "由 AI 地下城主串联城镇对话与战术地图，单人跑团，留意本地模型硬件要求。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "动态剧情",
+   "跑团冒险"
+  ]
  },
  {
   "n": "AI 模拟器 — 我要去修仙",
@@ -1495,7 +1730,12 @@ const games = [
   "cat": "角色扮演",
   "short": "写下修炼行动，让 AI 史官推演。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "动态剧情",
+   "内容生成",
+   "修仙养成"
+  ]
  },
  {
   "n": "汪里个狼 Wolf in Woof",
@@ -1519,7 +1759,13 @@ const games = [
   "cat": "社交派对",
   "short": "在狗狗狼人杀里独自组局，从其他角色的发言和投票判断阵营。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "自主角色",
+   "社交推演",
+   "对局博弈",
+   "身份推理"
+  ]
  },
  {
   "n": "Warrior Quest（勇士征途）",
@@ -1543,7 +1789,10 @@ const games = [
   "cat": "角色扮演",
   "short": "对怪物开口交涉，本地语言模型处理外交，避免把对话简化为预设选项。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "自由对话"
+  ]
  },
  {
   "n": "Hidden Hand",
@@ -1567,7 +1816,13 @@ const games = [
   "cat": "社交派对",
   "short": "多人推理中有一名玩家由 AI 扮演，现场编造经历并承受其他人质询。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "自由对话",
+   "社交推演",
+   "对局博弈",
+   "身份推理"
+  ]
  },
  {
   "n": "Suspicious Minds: interrogation simulator",
@@ -1591,7 +1846,12 @@ const games = [
   "cat": "推理解谜",
   "short": "打字或语音实时审讯，提问方式改变对方的回应，逐步验证推理。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "自由对话",
+   "语音互动",
+   "调查破案"
+  ]
  },
  {
   "n": "Playworlds",
@@ -1615,7 +1875,13 @@ const games = [
   "cat": "角色扮演",
   "short": "创建人物，让 AI 主持人根据选择展开角色扮演冒险。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "home": "https://playworlds.ai",
+  "homeType": "游戏官网",
+  "facets": [
+   "动态剧情",
+   "跑团冒险"
+  ]
  },
  {
   "n": "Prompt危机",
@@ -1639,7 +1905,11 @@ const games = [
   "cat": "推理解谜",
   "short": "直接与语言模型谈判，尝试用不同措辞改变结果。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "自由对话",
+   "语言解谜"
+  ]
  },
  {
   "n": "Bot Colony _redux",
@@ -1663,7 +1933,15 @@ const games = [
   "cat": "推理解谜",
   "short": "打字或说话让机器人执行任务，借助它们改变环境、追查间谍。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "home": "https://www.botcolony.com",
+  "homeType": "游戏官网",
+  "facets": [
+   "自由对话",
+   "语音互动",
+   "指令协作",
+   "调查破案"
+  ]
  },
  {
   "n": "Anywhere RPG",
@@ -1687,7 +1965,11 @@ const games = [
   "cat": "角色扮演",
   "short": "让 AI 导演实时推进角色扮演冒险，观察不同玩家选择带来的走向。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "动态剧情",
+   "跑团冒险"
+  ]
  },
  {
   "n": "崇祯模拟器",
@@ -1699,7 +1981,7 @@ const games = [
   "play": "https://store.steampowered.com/app/5121940/?l=schinese",
   "links": [
    "https://store.steampowered.com/app/5121940/?l=schinese",
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "回响互动工作室",
   "tag": [
@@ -1713,7 +1995,13 @@ const games = [
   "cat": "模拟经营",
   "short": "逐个接触各有盘算的 AI 大臣，判断奏报真伪与结党倾向。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "自由对话",
+   "自主角色",
+   "社交推演",
+   "历史推演"
+  ]
  },
  {
   "n": "Mars Directive",
@@ -1737,7 +2025,13 @@ const games = [
   "cat": "推理解谜",
   "short": "事故发生后与能感知环境、更新认知的自主角色交涉，观察信息如何改变行动。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "home": "https://vibegamingstudio.com",
+  "homeType": "团队官网",
+  "facets": [
+   "自由对话",
+   "自主角色"
+  ]
  },
  {
   "n": "青岚问道录",
@@ -1761,7 +2055,12 @@ const games = [
   "cat": "角色扮演",
   "short": "由模型根据选择生成修炼事件、对话、战斗与机缘。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "动态剧情",
+   "内容生成",
+   "修仙养成"
+  ]
  },
  {
   "n": "My Ai Sandbox",
@@ -1785,7 +2084,11 @@ const games = [
   "cat": "模拟经营",
   "short": "训练、筛选并演化智能体，观察它们怎样适应环境。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "自主角色",
+   "创作沙盒"
+  ]
  },
  {
   "n": "狄公案",
@@ -1797,7 +2100,7 @@ const games = [
   "play": "https://www.taptap.cn/app/843542",
   "links": [
    "https://www.taptap.cn/app/843542",
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "系出郑王后",
   "tag": [
@@ -1811,7 +2114,11 @@ const games = [
   "cat": "推理解谜",
   "short": "扮演狄仁杰，以自己的措辞审讯嫌疑人，验证对方的狡辩与证据能否相互印证。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "自由对话",
+   "调查破案"
+  ]
  },
  {
   "n": "AI模拟器-东汉末年",
@@ -1835,7 +2142,11 @@ const games = [
   "cat": "模拟经营",
   "short": "通过自由选择和 NPC 互动改变历史分支。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "动态剧情",
+   "历史推演"
+  ]
  },
  {
   "n": "Agent修仙",
@@ -1859,7 +2170,12 @@ const games = [
   "cat": "角色扮演",
   "short": "输入个人行动，实时生成修炼过程中的事件、对白和战斗。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "动态剧情",
+   "内容生成",
+   "修仙养成"
+  ]
  },
  {
   "n": "Boundless AI Fantasy",
@@ -1883,7 +2199,10 @@ const games = [
   "cat": "角色扮演",
   "short": "和本机运行的 AI 角色扮演冒险，战斗采用回合制，不要求自备 API 密钥。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "自由对话"
+  ]
  },
  {
   "n": "图灵证言",
@@ -1907,7 +2226,13 @@ const games = [
   "cat": "推理解谜",
   "short": "自由沟通同时推进恋爱和破案，模型处理角色的反应与情节走向。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "自由对话",
+   "动态剧情",
+   "调查破案",
+   "恋爱互动"
+  ]
  },
  {
   "n": "一念仙途",
@@ -1931,7 +2256,12 @@ const games = [
   "cat": "角色扮演",
   "short": "选择身份后，语言模型依据履历、属性和决定续写仙侠人生。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "动态剧情",
+   "内容生成",
+   "修仙养成"
+  ]
  },
  {
   "n": "故事引擎：随心所叙",
@@ -1955,7 +2285,12 @@ const games = [
   "cat": "角色扮演",
   "short": "组合世界、旅伴和主持人个性，生成开局并持续通过语言决定后续。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "动态剧情",
+   "内容生成",
+   "跑团冒险"
+  ]
  },
  {
   "n": "Turing Heads",
@@ -1979,7 +2314,14 @@ const games = [
   "cat": "社交派对",
   "short": "真人与 AI 混在同一场派对，通过谈话找出刻意伪装的机器玩家。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "home": "https://groundbreakersgames.com/turingheads/",
+  "homeType": "游戏官网",
+  "facets": [
+   "社交推演",
+   "对局博弈",
+   "身份推理"
+  ]
  },
  {
   "n": "AI2U: 与你直到世界尽头",
@@ -1991,14 +2333,23 @@ const games = [
   "play": "https://store.steampowered.com/app/2880730/?l=schinese",
   "links": [
    "https://store.steampowered.com/app/2880730/?l=schinese",
-   "https://store.steampowered.com/app/5134810/"
+   "https://store.steampowered.com/app/5134810/",
+   "https://www.bilibili.com/read/cv52324407/"
   ],
   "dev": "AlterStaff Inc.",
   "tag": [
    "Steam"
   ],
   "note": "",
-  "vid": [],
+  "vid": [
+   [
+    "2025-06-21",
+    "实况",
+    "老番茄",
+    "https://www.bilibili.com/video/BV1aJKAzZE7j/",
+    "高阶魔法，小子！"
+   ]
+  ],
   "acc": [
    [
     "小红书主页",
@@ -2013,7 +2364,14 @@ const games = [
   "cat": "角色扮演",
   "short": "用自由对话影响看守者，再寻找逃脱机会。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "home": "https://www.alterstaff.io/",
+  "homeType": "团队官网",
+  "facets": [
+   "自由对话",
+   "生存逃脱",
+   "恋爱互动"
+  ]
  },
  {
   "n": "智探",
@@ -2037,7 +2395,11 @@ const games = [
   "cat": "推理解谜",
   "short": "勘查现场、自由问话和比对证据，检验嫌疑人的说法是否自洽。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "自由对话",
+   "调查破案"
+  ]
  },
  {
   "n": "MindPrompt: Party Games with AI",
@@ -2061,7 +2423,11 @@ const games = [
   "cat": "社交派对",
   "short": "给联想词和数字，让模型找出同一组目标词。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "语义判定",
+   "语言解谜"
+  ]
  },
  {
   "n": "Detective Bureau",
@@ -2085,7 +2451,14 @@ const games = [
   "cat": "推理解谜",
   "short": "语音讯问多位相关人，模型结合案件背景实时组织证词。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "home": "https://www.anthonyzaatar.com/endless-thyme/home-page",
+  "homeType": "游戏官网",
+  "facets": [
+   "自由对话",
+   "语音互动",
+   "调查破案"
+  ]
  },
  {
   "n": "紧急情况",
@@ -2111,7 +2484,10 @@ const games = [
   "cat": "角色扮演",
   "short": "无法直接看状态条，必须向自己的肠道 AI 询问身体状况，规划去洗手间的路线。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "自由对话"
+  ]
  },
  {
   "n": "Simulation Simulator",
@@ -2135,7 +2511,13 @@ const games = [
   "cat": "角色扮演",
   "short": "篝火边说服 AI 朋友质疑自己的存在，靠连续论证让对话出现转折。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "home": "https://morph.land",
+  "homeType": "团队官网",
+  "facets": [
+   "自由对话",
+   "语言解谜"
+  ]
  },
  {
   "n": "假面回响",
@@ -2161,7 +2543,11 @@ const games = [
   "cat": "角色扮演",
   "short": "对话暴露心理倾向，模型根据你的回应改变后续房间和遭遇。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "自由对话",
+   "动态剧情"
+  ]
  },
  {
   "n": "2001千禧居民档案",
@@ -2187,7 +2573,11 @@ const games = [
   "cat": "推理解谜",
   "short": "走访九位社区住户，借自由问答和小游戏比对邻里证词。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "自由对话",
+   "调查破案"
+  ]
  },
  {
   "n": "梦境解谜师",
@@ -2212,7 +2602,10 @@ const games = [
   "id": "g074",
   "cat": "推理解谜",
   "short": "与来访者对话，在梦中收集线索，再推断现实中的心结。",
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "自由对话"
+  ]
  },
  {
   "n": "Devil May Afraid",
@@ -2238,7 +2631,10 @@ const games = [
   "cat": "推理解谜",
   "short": "询问来访者，结合动态回复推测心魔，调配合适的圣水。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "自由对话"
+  ]
  },
  {
   "n": "空白梦境街",
@@ -2264,7 +2660,11 @@ const games = [
   "cat": "推理解谜",
   "short": "在空城放置人物与场所，AI 依据它们之间的关系补出下一条推理线索。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "动态剧情",
+   "内容生成"
+  ]
  },
  {
   "n": "人格面具",
@@ -2289,7 +2689,10 @@ const games = [
   "id": "g077",
   "cat": "推理解谜",
   "short": "查看心事、改写人格面具，再由模型判断干预后能否化解心结。",
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "语义判定"
+  ]
  },
  {
   "n": "堂吉诃德的旅途",
@@ -2315,7 +2718,11 @@ const games = [
   "cat": "角色扮演",
   "short": "画出图案，看堂吉诃德怎样解读并带入绘本世界。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "图像创作",
+   "绘画互动"
+  ]
  },
  {
   "n": "GOHEI",
@@ -2339,7 +2746,13 @@ const games = [
   "cat": "策略卡牌",
   "short": "用词语联想对付妖怪，由 AI 评估联想是否成立，将判定带进肉鸽闯关。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "home": "https://tredsred.com/GOHEI/",
+  "homeType": "游戏官网",
+  "facets": [
+   "语义判定",
+   "语言解谜"
+  ]
  },
  {
   "n": "群雄讨董",
@@ -2363,7 +2776,13 @@ const games = [
   "cat": "模拟经营",
   "short": "通过对话改变其他势力的行动，再用经营和策略系统应对连锁后果。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "自由对话",
+   "自主角色",
+   "社交推演",
+   "历史推演"
+  ]
  },
  {
   "n": "Neon Angora: The Cabaret Club",
@@ -2387,7 +2806,10 @@ const games = [
   "cat": "角色扮演",
   "short": "在夜总会社交场景里即兴交谈，本地语言模型承担人物回应。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "自由对话"
+  ]
  },
  {
   "n": "云梦山学院",
@@ -2412,7 +2834,10 @@ const games = [
   "cat": "角色扮演",
   "short": "把学科学习放进书院任务、角色养成和卡牌战斗，体验语言模型参与的教学互动。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "教学互动"
+  ]
  },
  {
   "n": "鬼宅事务所",
@@ -2437,7 +2862,12 @@ const games = [
   "cat": "推理解谜",
   "short": "用对讲机指挥自主调查员探索宅邸，间接获取线索。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "自主角色",
+   "指令协作",
+   "调查破案"
+  ]
  },
  {
   "n": "我是白吃",
@@ -2469,7 +2899,12 @@ const games = [
   "cat": "策略卡牌",
   "short": "在贪吃蛇里用一句话改写胜负规则，AI 也能追加规则反制。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "规则变化",
+   "对局博弈",
+   "动作挑战"
+  ]
  },
  {
   "n": "The Arcane Canvas",
@@ -2496,7 +2931,13 @@ const games = [
   "cat": "策略卡牌",
   "short": "用不同颜料手绘法术，等待图案转化为可用技能，生成可能需要几分钟。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "生成技能",
+   "图像创作",
+   "内容生成",
+   "绘画互动"
+  ]
  },
  {
   "n": "投胎模拟器",
@@ -2523,7 +2964,11 @@ const games = [
   "cat": "角色扮演",
   "short": "指定出身，AI 推演一生，只能介入三次。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "动态剧情",
+   "模拟人生"
+  ]
  },
  {
   "n": "TheSinger",
@@ -2550,7 +2995,10 @@ const games = [
   "cat": "模拟经营",
   "short": "打出干预星球的卡牌。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "语义判定"
+  ]
  },
  {
   "n": "RolemIAster",
@@ -2574,7 +3022,13 @@ const games = [
   "cat": "角色扮演",
   "short": "AI 主持人解释玩家行动并按规则掷骰，把结果接入奇幻跑团。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "home": "https://rolemiaster.com/rolemiaster",
+  "homeType": "游戏官网",
+  "facets": [
+   "动态剧情",
+   "跑团冒险"
+  ]
  },
  {
   "n": "Mimic Party",
@@ -2598,7 +3052,13 @@ const games = [
   "cat": "社交派对",
   "short": "模仿声音，本地 AI 按旋律、节奏和起音评分，适合作为非文本裁判案例。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "home": "https://foliesapp.com",
+  "homeType": "团队官网",
+  "facets": [
+   "语音互动",
+   "音乐节奏"
+  ]
  },
  {
   "n": "千王黑杰克",
@@ -2623,7 +3083,10 @@ const games = [
   "id": "g095",
   "cat": "策略卡牌",
   "short": "在二十一点中观察、试探和举报出千，AI 对手按行为调整策略，模型类型待核。",
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "对局博弈"
+  ]
  },
  {
   "n": "Conversation Simulator",
@@ -2647,7 +3110,12 @@ const games = [
   "cat": "创意实验",
   "short": "用本地模型练习不同对话场景，适合研究社交模拟。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "home": "https://conversationsimulator.com",
+  "homeType": "游戏官网",
+  "facets": [
+   "自由对话"
+  ]
  },
  {
   "n": "DoNotOpenTheBox",
@@ -2671,7 +3139,10 @@ const games = [
   "cat": "推理解谜",
   "short": "第一人称解谜中可以向设备上的语言模型求提示，主谜题独立存在。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "解谜提示"
+  ]
  },
  {
   "n": "桌面日常",
@@ -2700,7 +3171,13 @@ const games = [
   "cat": "陪伴养成",
   "short": "和桌面 3D 角色聊天，互动延续到角色小屋中。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "home": "https://www.desksideworks.com",
+  "homeType": "游戏官网",
+  "facets": [
+   "自由对话",
+   "桌面陪伴"
+  ]
  },
  {
   "n": "失真唱片店：Lofi专注时光",
@@ -2712,7 +3189,7 @@ const games = [
   "play": "https://store.steampowered.com/app/5294970/?l=schinese",
   "links": [
    "https://store.steampowered.com/app/4933380/?l=schinese",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "Liangren Studio",
   "tag": [
@@ -2753,7 +3230,11 @@ const games = [
   "cat": "模拟经营",
   "short": "专注计时修复唱片，角色对话由生成模型接管。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "自由对话",
+   "音乐节奏"
+  ]
  },
  {
   "n": "霓夏：在你身边",
@@ -2777,7 +3258,12 @@ const games = [
   "cat": "陪伴养成",
   "short": "文字、语音、表情和记忆结合的 3D 桌面陪伴。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "自由对话",
+   "语音互动",
+   "桌面陪伴"
+  ]
  },
  {
   "n": "爱伴 Aibond",
@@ -2806,7 +3292,14 @@ const games = [
   "cat": "陪伴养成",
   "short": "桌面伙伴通过长期记忆维持关系，可陪玩、自习和交谈。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "home": "https://aibond.me/",
+  "homeType": "游戏官网",
+  "facets": [
+   "自由对话",
+   "记忆养成",
+   "桌面陪伴"
+  ]
  },
  {
   "n": "闲藏",
@@ -2835,7 +3328,11 @@ const games = [
   "cat": "陪伴养成",
   "short": "暗棋、挂机和像素街市配合本地 AI 对话，角色会记住互动。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "自由对话",
+   "记忆养成"
+  ]
  },
  {
   "n": "Mio·共鸣",
@@ -2859,7 +3356,13 @@ const games = [
   "cat": "陪伴养成",
   "short": "自定义角色性格和声音，通过实时语音形成共同记忆。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "自由对话",
+   "语音互动",
+   "记忆养成",
+   "桌面陪伴"
+  ]
  },
  {
   "n": "落境：未知记忆",
@@ -2883,7 +3386,12 @@ const games = [
   "cat": "陪伴养成",
   "short": "用文字和语音与动态桌面角色互动，适合比较陪伴感与表达方式。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "自由对话",
+   "语音互动",
+   "桌面陪伴"
+  ]
  },
  {
   "n": "她记得你",
@@ -2907,7 +3415,12 @@ const games = [
   "cat": "陪伴养成",
   "short": "观察跨次对话记忆怎样维持桌面陪伴关系。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "自由对话",
+   "记忆养成",
+   "桌面陪伴"
+  ]
  },
  {
   "n": "复苏",
@@ -2933,7 +3446,10 @@ const games = [
   "cat": "角色扮演",
   "short": "扮演邪神推进剧情，AI 随事件生成场景背景，规则仍由卡牌驱动。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "图像创作"
+  ]
  },
  {
   "n": "AI 桌面宠物",
@@ -2957,7 +3473,12 @@ const games = [
   "cat": "陪伴养成",
   "short": "本地语言模型支持角色扮演、视觉小说和语音互动。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "自由对话",
+   "语音互动",
+   "桌面陪伴"
+  ]
  },
  {
   "n": "Somnivium",
@@ -2981,7 +3502,11 @@ const games = [
   "cat": "策略卡牌",
   "short": "融合卡牌时本地 AI 生成新插图，玩法判定是否依赖模型待核。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "facets": [
+   "图像创作",
+   "卡牌构筑"
+  ]
  },
  {
   "n": "猫娘计划 N.E.K.O.",
@@ -2999,7 +3524,22 @@ const games = [
    "Steam"
   ],
   "note": "",
-  "vid": [],
+  "vid": [
+   [
+    "2026-02-14",
+    "介绍",
+    "",
+    "https://www.bilibili.com/video/BV18pZ7ByEeB/",
+    "猫娘计划 Steam 版"
+   ],
+   [
+    "2026-06-30",
+    "版本更新",
+    "",
+    "https://www.bilibili.com/video/BV1HcKZ6JEvv/",
+    "0.8.3 新功能速览"
+   ]
+  ],
   "acc": [
    [
     "B站主页",
@@ -3010,7 +3550,12 @@ const games = [
   "cat": "陪伴养成",
   "short": "多模态陪伴，和角色共同观看和讨论屏幕内容。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "home": "https://project-neko.cn",
+  "homeType": "游戏官网",
+  "facets": [
+   "桌面陪伴"
+  ]
  },
  {
   "n": "我的AI世界",
@@ -3035,7 +3580,11 @@ const games = [
   "cat": "创意实验",
   "short": "用描述创建可玩世界，属于智能体驱动的创作平台。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "内容生成",
+   "创作沙盒"
+  ]
  },
  {
   "n": "艺术大师体验卡",
@@ -3062,7 +3611,11 @@ const games = [
   "cat": "创意实验",
   "short": "画一笔观察生成反馈，作者提示按笔产生费用，结果页展示原画与转换图。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "图像创作",
+   "绘画互动"
+  ]
  },
  {
   "n": "会员制OMAKASE",
@@ -3089,7 +3642,12 @@ const games = [
   "cat": "模拟经营",
   "short": "按客人需求定制餐食，图像生成可关闭，留意模型用量。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "图像创作",
+   "经营建造",
+   "餐厅经营"
+  ]
  },
  {
   "n": "Deskie",
@@ -3113,7 +3671,13 @@ const games = [
   "cat": "陪伴养成",
   "short": "桌面角色对话与社区分支故事结合，可自行设定角色和表现。",
   "pic": true,
-  "channel": "Steam"
+  "channel": "Steam",
+  "home": "https://deskie.me",
+  "homeType": "游戏官网",
+  "facets": [
+   "自由对话",
+   "桌面陪伴"
+  ]
  },
  {
   "n": "AI记忆迷局：回声档案",
@@ -3137,7 +3701,10 @@ const games = [
   "cat": "推理解谜",
   "short": "通过时间线与录音辨认被篡改的记忆。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "Miso After Hours",
@@ -3162,7 +3729,10 @@ const games = [
   "cat": "其他",
   "short": "Windows 参赛原型。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "远征公会",
@@ -3174,7 +3744,7 @@ const games = [
   "play": "https://store.steampowered.com/app/4817140/?l=schinese",
   "links": [
    "https://store.steampowered.com/app/4261080/?l=schinese",
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "Chubby Meow Game",
   "tag": [
@@ -3188,7 +3758,10 @@ const games = [
   "cat": "模拟经营",
   "short": "招募成员、组建公会并挑战团队副本，AI 在战斗中的作用待核。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "虫虫家装",
@@ -3200,8 +3773,8 @@ const games = [
   "play": "https://www.taptap.cn/app/988247",
   "links": [
    "https://www.taptap.cn/app/988247",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html",
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q",
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "甲壳虫工作室",
   "tag": [
@@ -3216,7 +3789,10 @@ const games = [
   "cat": "模拟经营",
   "short": "在废墟搜集材料，回家给动物布置房间。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "经营建造"
+  ]
  },
  {
   "n": "涌现的真相暗网篇",
@@ -3240,7 +3816,10 @@ const games = [
   "cat": "推理解谜",
   "short": "从证物墙和问询复盘案件，介绍提到 AI 侦探判定，模型类型待核。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "调查破案"
+  ]
  },
  {
   "n": "白蛇之子",
@@ -3252,7 +3831,7 @@ const games = [
   "play": "https://store.steampowered.com/app/4498920/?l=schinese",
   "links": [
    "https://store.steampowered.com/app/4462700/?l=schinese",
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "Shanghai Watchman Network Technology Co., Ltd",
   "tag": [
@@ -3275,7 +3854,11 @@ const games = [
   "cat": "策略卡牌",
   "short": "以雷峰塔为舞台的卡牌构筑，已核入围，实时 AI 用途待核。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "对局博弈",
+   "卡牌构筑"
+  ]
  },
  {
   "n": "魔蒸复国战",
@@ -3287,7 +3870,7 @@ const games = [
   "play": "https://store.steampowered.com/app/4674890/?l=schinese",
   "links": [
    "https://store.steampowered.com/app/4317570/?l=schinese",
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "GreatZaochen",
   "tag": [
@@ -3306,7 +3889,10 @@ const games = [
   "cat": "策略卡牌",
   "short": "强调放置指挥的即时策略，入围记录与试玩版均可查。",
   "pic": true,
-  "channel": "试玩版"
+  "channel": "试玩版",
+  "facets": [
+   "即时策略"
+  ]
  },
  {
   "n": "马路指挥家",
@@ -3332,7 +3918,10 @@ const games = [
   "cat": "社交派对",
   "short": "和另一侧的 AI 指挥员配合过街，每轮临时规则会变化，模型角色待核。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "ANIMA",
@@ -3358,7 +3947,10 @@ const games = [
   "cat": "角色扮演",
   "short": "通过旅程选择探索心理偏好。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "Say your gift",
@@ -3384,7 +3976,10 @@ const games = [
   "cat": "策略卡牌",
   "short": "描述想象的装备并挑战方块，文本到效果的映射规则待核。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "创世录",
@@ -3410,7 +4005,10 @@ const games = [
   "cat": "模拟经营",
   "short": "拼贴器官创造生命，观察性格不同的生物如何相处。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "创作沙盒"
+  ]
  },
  {
   "n": "AmberNight琥珀夜",
@@ -3436,7 +4034,11 @@ const games = [
   "id": "g125",
   "cat": "推理解谜",
   "short": "经营酒吧并从顾客身上收集情报。",
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "调查破案",
+   "餐厅经营"
+  ]
  },
  {
   "n": "Ghostwriter of Hearts",
@@ -3463,7 +4065,10 @@ const games = [
   "cat": "角色扮演",
   "short": "扮演赛博都市的代笔人，聆听废弃售货机、全息投影等访客的心愿，再为它们写信。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "圣殿骑士",
@@ -3490,7 +4095,10 @@ const games = [
   "cat": "角色扮演",
   "short": "骑士题材的 AI 交互实验。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "心跳政变",
@@ -3517,7 +4125,10 @@ const games = [
   "cat": "模拟经营",
   "short": "以历史君主或皇后的身份左右事件，实时推演方式待核。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "历史推演"
+  ]
  },
  {
   "n": "tingting",
@@ -3544,7 +4155,10 @@ const games = [
   "cat": "角色扮演",
   "short": "通过有限次数的对话化解姐妹冲突，模型用途待核。",
   "pic": true,
-  "channel": "下载"
+  "channel": "下载",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "镜中奇遇ALICE in MIRROR",
@@ -3569,7 +4183,10 @@ const games = [
   "cat": "角色扮演",
   "short": "管理爱丽丝的状态和卡牌，引导她逃出镜像世界，模型用途待核。",
   "pic": true,
-  "channel": "网页试玩"
+  "channel": "网页试玩",
+  "facets": [
+   "生存逃脱"
+  ]
  },
  {
   "n": "奇华幻相",
@@ -3581,7 +4198,7 @@ const games = [
   "play": "",
   "links": [
    "https://store.steampowered.com/app/3404770/?l=schinese",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "Blueyes Artifact",
   "tag": [
@@ -3600,7 +4217,11 @@ const games = [
   "cat": "角色扮演",
   "short": "自由描述行动，多智能体编排剧情、演出及敌人属性。",
   "pic": true,
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "动态剧情",
+   "内容生成"
+  ]
  },
  {
   "n": "词灵录",
@@ -3612,7 +4233,7 @@ const games = [
   "play": "",
   "links": [
    "https://www.yystv.cn/p/14695",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html",
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q",
    "https://www.geekpark.net/news/374686"
   ],
   "dev": "",
@@ -3627,7 +4248,12 @@ const games = [
   "cat": "策略卡牌",
   "short": "用文字卡牌造句，AI 检查语义、关联和押韵，再决定能力会怎样变化。",
   "pic": true,
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "语义判定",
+   "对局博弈",
+   "语言解谜"
+  ]
  },
  {
   "n": "假装只是画漫画",
@@ -3639,7 +4265,7 @@ const games = [
   "play": "",
   "links": [
    "https://www.yystv.cn/p/14695",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html",
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q",
    "https://www.geekpark.net/news/374686"
   ],
   "dev": "",
@@ -3654,7 +4280,11 @@ const games = [
   "cat": "推理解谜",
   "short": "把情报藏进报纸漫画，分别满足主编、同伴和审查者对画作的不同要求。",
   "pic": true,
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "图像创作",
+   "绘画互动"
+  ]
  },
  {
   "n": "就宠他吧",
@@ -3667,7 +4297,7 @@ const games = [
   "links": [
    "https://www.yystv.cn/p/14695",
    "https://wortou.ai/",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html",
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q",
    "https://www.geekpark.net/news/374686"
   ],
   "dev": "",
@@ -3682,7 +4312,13 @@ const games = [
   "cat": "社交派对",
   "short": "两人轮流引导同一名 AI 说出目标词，也能干扰对方留下的对话记忆。",
   "pic": true,
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "自由对话",
+   "语义判定",
+   "对局博弈",
+   "语言解谜"
+  ]
  },
  {
   "n": "曼德鸭效应",
@@ -3694,7 +4330,7 @@ const games = [
   "play": "",
   "links": [
    "https://www.yystv.cn/p/14695",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html",
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q",
    "https://www.geekpark.net/news/374686"
   ],
   "dev": "",
@@ -3709,7 +4345,10 @@ const games = [
   "cat": "社交派对",
   "short": "口述要变成的物件后躲进场景。",
   "pic": true,
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "语音互动"
+  ]
  },
  {
   "n": "Re0:Payday",
@@ -3721,7 +4360,7 @@ const games = [
   "play": "",
   "links": [
    "https://cj.sina.com.cn/articles/view/1178443393/463d9e8101901wuub",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html",
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q",
    "https://www.geekpark.net/news/374686",
    "https://img6.donews.com/img/2026/11/30/img_pic_211796025345.png"
   ],
@@ -3736,7 +4375,10 @@ const games = [
   "id": "g136",
   "cat": "角色扮演",
   "short": "创作者预先设定背景与规则，AI 导演根据玩家行为即时推进同一场景的不同故事。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "动态剧情"
+  ]
  },
  {
   "n": "推理社",
@@ -3761,7 +4403,12 @@ const games = [
   "cat": "推理解谜",
   "short": "单人进行多人身份推理，AI 扮演不同身份，支持剧本杀与狼人杀等模式。",
   "pic": true,
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "自由对话",
+   "调查破案",
+   "身份推理"
+  ]
  },
  {
   "n": "动物去哪儿",
@@ -3773,7 +4420,7 @@ const games = [
   "play": "",
   "links": [
    "https://watcha.cn/products/animaltrip",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "游心雕龙",
   "tag": [
@@ -3801,7 +4448,12 @@ const games = [
   "cat": "模拟经营",
   "short": "真实地理旅行、日记和动物社交。",
   "pic": true,
-  "channel": "资讯"
+  "channel": "资讯",
+  "home": "https://watcha.cn/products/animaltrip",
+  "homeType": "游戏官网",
+  "facets": [
+   "旅行收集"
+  ]
  },
  {
   "n": "小匕首",
@@ -3813,7 +4465,7 @@ const games = [
   "play": "",
   "links": [
    "https://cj.sina.com.cn/articles/view/1178443393/463d9e8101901wuub",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "",
   "tag": [
@@ -3825,7 +4477,10 @@ const games = [
   "id": "g139",
   "cat": "策略卡牌",
   "short": "卡牌肉鸽。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "卡牌构筑"
+  ]
  },
  {
   "n": "这项目，我投了！",
@@ -3837,7 +4492,7 @@ const games = [
   "play": "",
   "links": [
    "https://www.yystv.cn/p/14695",
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "",
   "tag": [
@@ -3849,7 +4504,10 @@ const games = [
   "id": "g140",
   "cat": "模拟经营",
   "short": "扮演投资人评估项目。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "乎乎之间",
@@ -3860,7 +4518,7 @@ const games = [
   "mode": "仅名单",
   "play": "",
   "links": [
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "",
   "tag": [
@@ -3872,7 +4530,10 @@ const games = [
   "id": "g141",
   "cat": "其他",
   "short": "赛事名单已公布，暂无可核实的玩法介绍。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "掠过",
@@ -3883,7 +4544,7 @@ const games = [
   "mode": "仅名单",
   "play": "",
   "links": [
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "",
   "tag": [
@@ -3895,7 +4556,10 @@ const games = [
   "id": "g142",
   "cat": "其他",
   "short": "赛事名单已公布，暂无可核实的玩法介绍。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "是是非非",
@@ -3906,7 +4570,7 @@ const games = [
   "mode": "仅名单",
   "play": "",
   "links": [
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "",
   "tag": [
@@ -3918,7 +4582,10 @@ const games = [
   "id": "g143",
   "cat": "其他",
   "short": "赛事名单已公布，暂无可核实的玩法介绍。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "雾岛新闻社",
@@ -3929,7 +4596,7 @@ const games = [
   "mode": "仅名单",
   "play": "",
   "links": [
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "",
   "tag": [
@@ -3941,7 +4608,10 @@ const games = [
   "id": "g144",
   "cat": "其他",
   "short": "赛事名单已公布，暂无可核实的玩法介绍。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "摇篮计划",
@@ -3952,7 +4622,7 @@ const games = [
   "mode": "仅名单",
   "play": "",
   "links": [
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "",
   "tag": [
@@ -3964,7 +4634,10 @@ const games = [
   "id": "g145",
   "cat": "其他",
   "short": "赛事名单已公布，暂无可核实的玩法介绍。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "语冰",
@@ -3975,7 +4648,7 @@ const games = [
   "mode": "仅名单",
   "play": "",
   "links": [
-   "https://www.zjideas.com/announce/jxgycp/jxwcsj/34044.html"
+   "https://mp.weixin.qq.com/s/htQDffbqc5-jRjDinEY37Q"
   ],
   "dev": "",
   "tag": [
@@ -3987,7 +4660,10 @@ const games = [
   "id": "g146",
   "cat": "其他",
   "short": "赛事名单已公布，暂无可核实的玩法介绍。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "白将",
@@ -3999,7 +4675,7 @@ const games = [
   "play": "",
   "links": [
    "https://store.steampowered.com/app/5351160/?l=schinese",
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "Laoshan",
   "tag": [
@@ -4013,7 +4689,10 @@ const games = [
   "cat": "策略卡牌",
   "short": "继承上一步行动的策略棋类肉鸽，AI 部分待核。",
   "pic": true,
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "对局博弈"
+  ]
  },
  {
   "n": "cycho",
@@ -4025,7 +4704,7 @@ const games = [
   "play": "",
   "links": [
    "https://store.steampowered.com/app/4118470/?l=schinese",
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "MESSED UP STUDIO LIMITED",
   "tag": [
@@ -4039,7 +4718,10 @@ const games = [
   "cat": "社交派对",
   "short": "多角色对抗，曾有 Demo 记录，当前主商店页未列可下载版。",
   "pic": true,
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "GAZE IN SHADOWS摩登迷城",
@@ -4051,7 +4733,7 @@ const games = [
   "play": "https://store.steampowered.com/app/5016880/?l=schinese",
   "links": [
    "https://store.steampowered.com/app/5016880/?l=schinese",
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "BION",
   "tag": [
@@ -4074,7 +4756,10 @@ const games = [
   "cat": "推理解谜",
   "short": "都市叙事推理冒险，暂未确认运行时 AI 用途。",
   "pic": true,
-  "channel": "测试申请"
+  "channel": "测试申请",
+  "facets": [
+   "调查破案"
+  ]
  },
  {
   "n": "徨恍Aware",
@@ -4086,7 +4771,7 @@ const games = [
   "play": "",
   "links": [
    "https://store.steampowered.com/app/3249600/?l=schinese",
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "戏草狂言工作室",
   "tag": [
@@ -4105,7 +4790,10 @@ const games = [
   "cat": "推理解谜",
   "short": "北平背景的谍战叙事，商店列为 2027 年发行。",
   "pic": true,
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "合体！猫猫！",
@@ -4117,7 +4805,7 @@ const games = [
   "play": "",
   "links": [
    "https://store.steampowered.com/app/4599280/?l=schinese",
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "Liquid Meow",
   "tag": [
@@ -4140,7 +4828,10 @@ const games = [
   "cat": "创意实验",
   "short": "合并猫咪的益智解谜，实时 AI 机制未披露。",
   "pic": true,
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "纸上蒙太奇",
@@ -4152,7 +4843,7 @@ const games = [
   "play": "",
   "links": [
    "https://www.taptap.cn/app/989547",
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "漫游日",
   "tag": [
@@ -4166,7 +4857,10 @@ const games = [
   "cat": "创意实验",
   "short": "拼合多格漫画生成叙事创意。",
   "pic": true,
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "42秒逃出生天",
@@ -4177,7 +4871,7 @@ const games = [
   "mode": "仅名单",
   "play": "",
   "links": [
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "",
   "tag": [
@@ -4189,7 +4883,10 @@ const games = [
   "id": "g153",
   "cat": "其他",
   "short": "赛事名单已公布，暂无可核实的玩法介绍。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "磁带侦探",
@@ -4200,7 +4897,7 @@ const games = [
   "mode": "仅名单",
   "play": "",
   "links": [
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html",
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA",
    "https://steamdb.info/app/4896450/"
   ],
   "dev": "",
@@ -4213,7 +4910,10 @@ const games = [
   "id": "g154",
   "cat": "推理解谜",
   "short": "赛事名单已公布，暂无可核实的玩法介绍。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "打海怪",
@@ -4224,7 +4924,7 @@ const games = [
   "mode": "仅名单",
   "play": "",
   "links": [
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "",
   "tag": [
@@ -4236,7 +4936,10 @@ const games = [
   "id": "g155",
   "cat": "其他",
   "short": "赛事名单已公布，暂无可核实的玩法介绍。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "末日重启",
@@ -4247,7 +4950,7 @@ const games = [
   "mode": "仅名单",
   "play": "",
   "links": [
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "",
   "tag": [
@@ -4259,7 +4962,10 @@ const games = [
   "id": "g156",
   "cat": "其他",
   "short": "赛事名单已公布，暂无可核实的玩法介绍。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "PROJECT:CHRONICLE",
@@ -4270,7 +4976,7 @@ const games = [
   "mode": "仅名单",
   "play": "",
   "links": [
-   "https://zjideas.com/announce/jxgycp/jxwcsj/33051.html"
+   "https://mp.weixin.qq.com/s/Rih6zRBIbcH0GpCYI9a1NA"
   ],
   "dev": "",
   "tag": [
@@ -4282,7 +4988,10 @@ const games = [
   "id": "g157",
   "cat": "其他",
   "short": "赛事名单已公布，暂无可核实的玩法介绍。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "机制待核"
+  ]
  },
  {
   "n": "AI小镇：星原",
@@ -4311,7 +5020,14 @@ const games = [
   "id": "g158",
   "cat": "模拟经营",
   "short": "自主居民小镇，可用一句话描述互动剧场。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "home": "https://aitown.com.cn/",
+  "homeType": "游戏官网",
+  "facets": [
+   "自主角色",
+   "动态剧情",
+   "模拟人生"
+  ]
  },
  {
   "n": "邻舍.EXE",
@@ -4342,6 +5058,385 @@ const games = [
   "id": "g159",
   "cat": "模拟经营",
   "short": "本地 AI 角色互动与自定义小镇。",
-  "channel": "资讯"
+  "channel": "资讯",
+  "facets": [
+   "自由对话",
+   "模拟人生"
+  ]
+ },
+ {
+  "id": "g160",
+  "n": "千夜之书1001",
+  "cat": "角色扮演",
+  "short": "扮演山鲁佐德，给国王讲故事。引导国王续写，让他说出的关键词变成可以使用的道具。",
+  "desc": "扮演山鲁佐德，给国王讲故事。引导国王续写，让他说出的关键词变成可以使用的道具。",
+  "kind": "核心",
+  "mode": "Steam Demo",
+  "dev": "Ada Eden",
+  "vid": [
+   [
+    "2026-07-05",
+    "试玩版发布",
+    "",
+    "https://www.bilibili.com/video/BV1eSMu6gEwB/",
+    "在 1001 夜里讲故事"
+   ]
+  ],
+  "acc": [
+   [
+    "B站主页",
+    "https://space.bilibili.com/3707007731238949"
+   ],
+   [
+    "小红书主页",
+    "https://www.xiaohongshu.com/user/profile/655a64af000000000202ac5c"
+   ]
+  ],
+  "tag": [
+   "Steam",
+   "腾讯 2025 决赛"
+  ],
+  "date": "2025-11-03",
+  "stage": "决赛入围",
+  "channel": "试玩版",
+  "play": "https://store.steampowered.com/app/2542850/?l=schinese",
+  "links": [
+   "https://store.steampowered.com/app/2542850/?l=schinese",
+   "https://www.sohu.com/a/954490343_628730",
+   "https://mp.weixin.qq.com/s/Pzniq47eNR0rM2ruQfs47Q"
+  ],
+  "alias": "1001夜",
+  "pic": true,
+  "ext": ".jpg",
+  "note": "Steam 商店截图",
+  "home": "https://www.1001nights.ai/",
+  "homeType": "游戏官网",
+  "facets": [
+   "自由对话",
+   "动态剧情",
+   "语言解谜"
+  ]
+ },
+ {
+  "id": "g161",
+  "n": "Aivilization",
+  "cat": "模拟经营",
+  "short": "创建一名 AI 居民，给出目标，观察众多居民如何工作、交往并形成自己的社会。",
+  "desc": "创建角色，设定身份和目标，观察它如何在小镇中规划日常活动、与其他居民协作。网页入口可能要求登录或邀请码。",
+  "kind": "核心",
+  "mode": "网页试玩",
+  "dev": "",
+  "vid": [
+   [
+    "2025-08-25",
+    "宣传片分享",
+    "小千与世界",
+    "https://www.bilibili.com/video/BV14eexzREWH/",
+    "Aivilization 游戏宣传"
+   ]
+  ],
+  "acc": [],
+  "tag": [
+   "腾讯 2025 决赛",
+   "2025 AI 玩法创作奖"
+  ],
+  "date": "2025-11-03",
+  "stage": "决赛入围",
+  "channel": "网页试玩",
+  "play": "https://game.aivilization.ai/",
+  "links": [
+   "https://www.sohu.com/a/954490343_628730",
+   "https://game.aivilization.ai/",
+   "https://aivilization.gitbook.io/aivilization-en/basic-gameplay/character-creation",
+   "https://mp.weixin.qq.com/s/Pzniq47eNR0rM2ruQfs47Q",
+   "https://mp.weixin.qq.com/s/HW69yIKRvXk2r6hLp6MdXQ"
+  ],
+  "home": "https://game.aivilization.ai/",
+  "homeType": "游戏官网",
+  "facets": [
+   "自主角色",
+   "指令协作",
+   "社交推演",
+   "模拟人生"
+  ],
+  "pic": true,
+  "ext": ".jpg",
+  "note": "2025 年赛场报道配图"
+ },
+ {
+  "id": "g162",
+  "n": "出师表",
+  "cat": "策略卡牌",
+  "short": "三国题材的策略卡牌实验。AI 根据史料生成事件和剧情，玩家可以追溯事件参考了哪些史料。",
+  "desc": "三国题材的策略卡牌实验。AI 根据史料生成事件和剧情，玩家可以追溯事件参考了哪些史料。",
+  "kind": "核心",
+  "mode": "仅资料",
+  "dev": "",
+  "vid": [],
+  "acc": [],
+  "tag": [
+   "腾讯 2025 决赛"
+  ],
+  "date": "2025-11-03",
+  "stage": "决赛入围",
+  "channel": "资讯",
+  "play": "",
+  "links": [
+   "https://www.sohu.com/a/954490343_628730",
+   "https://mp.weixin.qq.com/s/Pzniq47eNR0rM2ruQfs47Q"
+  ],
+  "facets": [
+   "动态剧情",
+   "内容生成",
+   "对局博弈",
+   "历史推演",
+   "卡牌构筑"
+  ],
+  "pic": true,
+  "ext": ".jpg",
+  "note": "2025 年现场报道中的游戏画面"
+ },
+ {
+  "id": "g163",
+  "n": "诡秘推理",
+  "cat": "推理解谜",
+  "short": "扮演探员莫鱼，在人神共存的世界里调查现场，自由追问嫌疑人，再用证物检验口供。",
+  "desc": "扮演探员莫鱼，走访现场、收集证据，自己组织问题与嫌疑人交谈。商店同时提供付费本体和试玩版。2025 年还获 AI PC 游戏创新奖。",
+  "kind": "核心",
+  "mode": "Steam Demo",
+  "dev": "Battlecry Studio",
+  "vid": [
+   [
+    "2025-11-29",
+    "评测",
+    "小比邻星",
+    "https://www.bilibili.com/video/BV1WzSFB8Ee2/",
+    "文字探案与自由问答"
+   ],
+   [
+    "2025-12-13",
+    "试玩",
+    "我爱基尔伯特",
+    "https://www.bilibili.com/video/BV1axmdBfE5r/",
+    "诡秘推理试玩 P5"
+   ]
+  ],
+  "acc": [
+   [
+    "B站主页",
+    "https://space.bilibili.com/3546761551415413"
+   ]
+  ],
+  "tag": [
+   "Steam",
+   "腾讯 2025 决赛",
+   "2025 AI 玩法创作奖",
+   "2025 AI PC 游戏创新奖"
+  ],
+  "date": "2025-11-03",
+  "stage": "决赛入围",
+  "channel": "试玩版",
+  "play": "https://store.steampowered.com/app/3184990/?l=schinese",
+  "links": [
+   "https://store.steampowered.com/app/3184990/?l=schinese",
+   "https://mp.weixin.qq.com/s/Pzniq47eNR0rM2ruQfs47Q",
+   "https://mp.weixin.qq.com/s/HW69yIKRvXk2r6hLp6MdXQ"
+  ],
+  "pic": true,
+  "ext": ".jpg",
+  "note": "Steam 商店截图",
+  "facets": [
+   "自由对话",
+   "调查破案"
+  ]
+ },
+ {
+  "id": "g164",
+  "n": "觉醒AI",
+  "cat": "策略卡牌",
+  "short": "亲自发明技能和卡牌机制，观察对手如何创造新的规则反击。",
+  "desc": "亲自发明技能和卡牌机制，观察对手如何创造新的规则反击。",
+  "kind": "核心",
+  "mode": "愿望单",
+  "dev": "zaowu studio",
+  "vid": [],
+  "acc": [],
+  "tag": [
+   "Steam",
+   "腾讯 2025 决赛",
+   "2025 AI 玩法创作奖"
+  ],
+  "date": "2025-11-03",
+  "stage": "决赛入围",
+  "channel": "资讯",
+  "play": "",
+  "links": [
+   "https://store.steampowered.com/app/4193330/?l=schinese",
+   "https://mp.weixin.qq.com/s/Pzniq47eNR0rM2ruQfs47Q",
+   "https://mp.weixin.qq.com/s/HW69yIKRvXk2r6hLp6MdXQ"
+  ],
+  "alias": "觉醒AI RougeAI / Rogue AI",
+  "pic": true,
+  "ext": ".jpg",
+  "note": "Steam 商店截图",
+  "home": "https://www.rogueaigame.com/",
+  "homeType": "游戏官网",
+  "facets": [
+   "生成技能",
+   "规则变化",
+   "内容生成",
+   "对局博弈",
+   "卡牌构筑"
+  ]
+ },
+ {
+  "id": "g165",
+  "n": "萌爪派对：欢乐问答",
+  "cat": "社交派对",
+  "short": "在派对里和朋友、AI 伙伴一起参与问答，体验多人互动。",
+  "desc": "在派对里和朋友、AI 伙伴一起参与问答，体验多人互动。",
+  "kind": "核心",
+  "mode": "愿望单",
+  "dev": "AgentLive Games",
+  "vid": [],
+  "acc": [
+   [
+    "B站主页",
+    "https://space.bilibili.com/34657142"
+   ]
+  ],
+  "tag": [
+   "Steam",
+   "腾讯 2025 决赛"
+  ],
+  "date": "2025-11-03",
+  "stage": "决赛入围",
+  "channel": "资讯",
+  "play": "",
+  "links": [
+   "https://store.steampowered.com/app/2957820/?l=schinese",
+   "https://mp.weixin.qq.com/s/Pzniq47eNR0rM2ruQfs47Q"
+  ],
+  "alias": "萌爪派对",
+  "pic": true,
+  "ext": ".jpg",
+  "note": "Steam 商店截图",
+  "facets": [
+   "派对问答"
+  ]
+ },
+ {
+  "id": "g166",
+  "n": "我的恋综超失控！",
+  "cat": "社交派对",
+  "short": "语言模型驱动恋综嘉宾交谈，角色之间的临场反应会改变节目走向。",
+  "desc": "扮演恋综导演，和嘉宾对话，引导他们的感情走向。嘉宾也会作出你没预料到的决定，你要在突发状况中稳住收视率，用收入为下一场节目添置道具。",
+  "kind": "核心",
+  "mode": "仅资料",
+  "dev": "",
+  "vid": [],
+  "acc": [],
+  "tag": [
+   "腾讯 2025 决赛",
+   "2025 AI 玩法创作奖"
+  ],
+  "date": "2025-11-03",
+  "stage": "决赛入围",
+  "channel": "资讯",
+  "play": "",
+  "links": [
+   "https://www.sigs.tsinghua.edu.cn/2026/0519/c7687a290906/page.htm",
+   "https://mp.weixin.qq.com/s/Pzniq47eNR0rM2ruQfs47Q",
+   "https://mp.weixin.qq.com/s/HW69yIKRvXk2r6hLp6MdXQ",
+   "https://www.sohu.com/a/954490343_628730"
+  ],
+  "facets": [
+   "动态剧情",
+   "社交推演",
+   "恋爱互动"
+  ]
+ },
+ {
+  "id": "g167",
+  "n": "像素梦工厂",
+  "cat": "创意实验",
+  "short": "清华深圳国际研究生院毕业展展出的生成式 AI 沙盒作品。具体操作和公开试玩方式待补充。",
+  "desc": "清华深圳国际研究生院毕业展展出的生成式 AI 沙盒作品。具体操作和公开试玩方式待补充。",
+  "kind": "核心",
+  "mode": "仅资料",
+  "dev": "",
+  "vid": [],
+  "acc": [],
+  "tag": [
+   "腾讯 2025 决赛"
+  ],
+  "date": "2025-11-03",
+  "stage": "决赛入围",
+  "channel": "资讯",
+  "play": "",
+  "links": [
+   "https://www.sigs.tsinghua.edu.cn/2026/0519/c7687a290906/page.htm",
+   "https://mp.weixin.qq.com/s/Pzniq47eNR0rM2ruQfs47Q"
+  ],
+  "facets": [
+   "内容生成",
+   "创作沙盒"
+  ]
+ },
+ {
+  "id": "g168",
+  "n": "遥远行星：建造师",
+  "cat": "模拟经营",
+  "short": "穿梭星球经营商会，在有各自目标和记忆的居民之间建立关系，观察星际社会如何变化。",
+  "desc": "穿梭星球经营商会，在有各自目标和记忆的居民之间建立关系，观察星际社会如何变化。",
+  "kind": "核心",
+  "mode": "Steam 购买",
+  "dev": "wastudio",
+  "vid": [
+   [
+    "2026-01-09",
+    "实机",
+    "",
+    "https://www.bilibili.com/video/BV1XLrABPER1/",
+    "遥远行星：建造师 Demo 演示"
+   ],
+   [
+    "2026-01-17",
+    "体验",
+    "童子军大王",
+    "https://www.bilibili.com/video/BV16cr2BYESC/",
+    "剧情、角色与 AI 玩法"
+   ]
+  ],
+  "acc": [
+   [
+    "B站主页",
+    "https://space.bilibili.com/3546634713565965"
+   ]
+  ],
+  "tag": [
+   "Steam",
+   "腾讯 2025 决赛",
+   "2025 AI 玩法创作奖"
+  ],
+  "date": "2025-11-03",
+  "stage": "决赛入围",
+  "channel": "Steam",
+  "play": "https://store.steampowered.com/app/3105960/?l=schinese",
+  "links": [
+   "https://store.steampowered.com/app/3105960/?l=schinese",
+   "https://mp.weixin.qq.com/s/Pzniq47eNR0rM2ruQfs47Q",
+   "https://mp.weixin.qq.com/s/HW69yIKRvXk2r6hLp6MdXQ"
+  ],
+  "alias": "遥远行星建造师",
+  "pic": true,
+  "ext": ".jpg",
+  "note": "Steam 商店截图",
+  "facets": [
+   "自主角色",
+   "记忆养成",
+   "社交推演",
+   "经营建造"
+  ]
  }
 ];
