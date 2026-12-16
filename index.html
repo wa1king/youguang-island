@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>游光岛 · AI 游戏图鉴</title>
+<meta name="description" content="发现值得一玩的 AI 游戏。按玩法探索网页试玩、独立原型和赛事作品，查看游戏画面、实机视频和开发者入口。">
+<meta property="og:title" content="游光岛 · AI 游戏图鉴"><meta property="og:description" content="独立游戏、网页试玩、赛事作品与开发者原型"><meta property="og:image" content="https://wa1king.github.io/youguang-island/assets/island.webp">
+<meta name="theme-color" content="#ffffff"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="style.css"><link rel="preload" as="image" href="assets/island.webp">
+</head><body>
+<header><div class="wrap bar">
+<a href="#" class="brand" id="home"><img src="assets/logo.svg" alt="">游光岛</a>
+<nav id="nav" aria-label="主导航"></nav>
+<div class="actions"><button id="saved"></button><button id="about" aria-label="关于游光岛" title="关于游光岛"></button></div></div></header>
+<main class="wrap">
+<section class="banner" aria-label="探索 AI 游戏">
+<div class="heroText"><div class="edition"><i></i> 2026 GAME ATLAS</div><h1>发现 AI 原生游戏</h1>
+<p id="summary"></p></div>
+<div class="searchline"><label id="searchbox"><span id="mag"></span><input id="q" placeholder="搜索游戏、玩法、开发者…" aria-label="搜索游戏、玩法、开发者" type="search" maxlength="100" autocomplete="off"><kbd>/</kbd></label>
+<button id="random" title="随机挑选一款有体验入口的游戏"></button></div>
+</section>
+<section class="library"><div class="heading"><h2 id="title"></h2><div class="tools"><button id="filter"></button><label class="sort"><span></span><select id="sort" aria-label="排序方式"><option value="">推荐排序</option><option value="date">最近公开</option><option value="name">名称排序</option></select></label></div></div>
+<div class="pills" id="cats" aria-label="按玩法筛选"></div>
+<div id="active"></div><div id="status" aria-live="polite" class="sr"></div>
+<div class="cards" id="cards"></div>
+<div id="more"></div></section></main>
+<footer class="wrap"><div><img src="assets/logo.svg" alt="">游光岛　<span>2026.12.16 更新</span></div><a href="https://github.com/wa1king/youguang-island/issues/new" target="_blank" rel="noopener noreferrer">提交游戏或纠错 ↗</a></footer>
+<dialog id="panel" aria-label="详情"></dialog><div id="toast" role="status"></div>
+<noscript>请启用 JavaScript 浏览游戏。</noscript><script src="games.js"></script><script src="app.js"></script>
+</body></html>
