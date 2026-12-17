@@ -39,10 +39,10 @@ function resetTopic(s){
 }
 function entries(x){
  const bv=x.vid[0]?.[3],b=profile(x,'B站'),r=profile(x,'小红书');
- const item=(u,txt,cls,desc)=>'<a target="_blank" rel="noopener noreferrer" class="'+cls+'" href="'+esc(u)+'" title="'+esc(desc)+'" aria-label="'+esc(x.n+' · '+desc)+'">'+txt+'</a>';
+ const item=(u,txt,cls,desc)=>'<a target="_blank" rel="noopener noreferrer" class="'+cls+'" href="'+esc(u)+'" title="'+esc(desc)+'" aria-label="'+esc(x.n+' · '+desc)+'">'+(cls==='lookup'?icon('search'):'')+txt+'</a>';
  return '<div class="media">'+
- (bv?item(bv,'B站<span>视频</span> '+x.vid.length,'bv','观看首条视频，详情内有全部视频'):b?item(b,'B站主页','bv','打开 B 站主页'):item(searchFor(x,true),'搜 B站','lookup','在 B 站搜索'))+
- (r?item(r,'小红书主页','red','打开小红书作者主页'):item(searchFor(x,false),'搜小红书','lookup','在小红书搜索'))+
+ (bv?item(bv,'B站 '+x.vid.length,'bv','观看首条视频，详情内有全部视频'):b?item(b,'B站主页','bv','打开 B 站主页'):item(searchFor(x,true),'B站','lookup','在 B 站搜索'))+
+ (r?item(r,'小红书主页','red','打开小红书作者主页'):item(searchFor(x,false),'小红书','lookup','在小红书搜索'))+
  (x.home?item(x.home,'官网','official','前往'+x.homeType):'')+'</div>';
 }
 function badges(x){
@@ -50,7 +50,7 @@ function badges(x){
  const award=x.tag.some(t=>t.startsWith('获奖')||t.includes('创作奖'));
  const gameplay=x.facets.find(t=>!aiFacets.includes(t)),mechanic=x.facets.find(t=>aiFacets.includes(t));
  const extra=[mechanic,gameplay].filter(Boolean);
- return '<div class="badges"><span class="tag">'+x.cat+'</span>'+extra.map(t=>'<span class="tag facet">'+t+'</span>').join('')+
+ return '<div class="badges" title="AI '+x.kind+'"><span class="tag">'+x.cat+'</span>'+extra.map(t=>'<span class="tag facet">'+t+'</span>').join('')+
  (special?'<span class="tag '+(award?'prize':'eventtag')+'">'+special+(award?' 获奖':'')+'</span>':'')+'</div>';
 }
 const dlg=$('#panel'), favkey='isle-favs-v1';
@@ -110,14 +110,21 @@ const thumb=x=>'thumbs/'+x.id+(x.ext||'.webp');
 function card(x){
  const type=x.channel, web=type==='网页试玩';
  let ico=web?'globe':type==='下载'?'download':type==='资讯'?'info':type==='试玩版'?'play':'arrow';
- return '<article data-id="'+x.id+'"><figure>'+(x.pic?'<img loading="lazy" decoding="async" src="'+thumb(x)+'" alt="'+esc(name(x))+' 画面">':'<img class="empty" src="assets/logo.svg" alt="暂无画面">')+(x.pick?'<span class="flag">'+icon('star')+'精选</span>':'')+'</figure>'+bookmark(x)+'<div class="info"><h3><a href="'+esc(makeUrl(x.id))+'" data-game="'+x.id+'">'+esc(name(x))+'</a></h3><p>'+esc(x.short)+'</p>'+badges(x)+entries(x)+'<div class="cardfoot"><small>AI '+x.kind+'</small><span class="mode '+(web?'web':type==='资讯'?'view':type==='测试申请'?'test':'')+'">'+icon(ico)+esc(x.mode)+'</span></div></div></article>';
+ const title='<h3><a href="'+esc(makeUrl(x.id))+'" data-game="'+x.id+'">'+esc(name(x))+'</a></h3>';
+ const image=x.pic?'<img loading="lazy" decoding="async" src="'+thumb(x)+'" alt="'+esc(name(x))+' 画面">':'<img class="empty" src="assets/logo.svg" alt="暂无画面">';
+ const mode=icon(ico)+esc(x.mode);
+ const action=x.play?'<a class="mode" target="_blank" rel="noopener noreferrer" href="'+esc(x.play)+'" aria-label="'+esc(name(x)+' '+x.mode)+'">'+mode+'</a>':'<span class="mode view">'+mode+'</span>';
+ return '<article data-id="'+x.id+'"><figure>'+image+'</figure><div class="info"><div class="game-title">'+title+(x.pick?'<span class="flag" title="精选" aria-label="精选">'+icon('star')+'</span>':'')+bookmark(x)+'</div>'+
+ '<p>'+esc(x.short)+'</p>'+badges(x)+'<div class="cardfoot">'+entries(x)+action+'</div></div></article>';
 }
 function renderCards(){
- html('#cards',matches.slice(0,shown).map(card).join('')||'<div class="noresults"><img src="assets/logo.svg" alt=""><h3>'+(state.tab==='我的收藏'&&!saved.size?'还没有收藏游戏':'没有找到匹配的游戏')+'</h3>'+(state.tab==='我的收藏'&&!saved.size?'点击卡片上的爱心，把想玩的游戏留在这台设备上。':'试试其他关键词，或清除当前筛选。')+'<button class="outline" data-tab="游戏库">返回游戏库</button></div>');
+ html('#cards',matches.slice(0,shown).map(card).join('')||'<div class="noresults"><img src="assets/logo.svg" alt=""><h3>'+(state.tab==='我的收藏'&&!saved.size?'还没有收藏游戏':'没有找到匹配的游戏')+'</h3>'+(state.tab==='我的收藏'&&!saved.size?'点击游戏名旁的爱心，把想玩的游戏留在这台设备上。':'试试其他关键词，或清除当前筛选。')+'<button class="outline" data-tab="游戏库">返回游戏库</button></div>');
  html('#more',matches.length>shown?'<button class="outline" data-more>加载更多　'+shown+' / '+matches.length+'</button>':'');
 }
 function pill(k,t,labelText=t,on=state[k]===t){
- return '<button data-choice="'+k+'" data-value="'+esc(t)+'" class="pill '+(on?'on':'')+'" aria-pressed="'+on+'">'+esc(labelText)+'</button>';
+ const shortName={'机构与社区':'机构','赛事与作品库':'赛事与作品','访谈与观察':'访谈','游戏与团队官网':'官网'}[labelText];
+ const text=shortName?'<span class="full">'+esc(labelText)+'</span><span class="brief" aria-hidden="true">'+shortName+'</span>':esc(labelText);
+ return '<button aria-label="'+esc(labelText)+'" data-choice="'+k+'" data-value="'+esc(t)+'" class="pill '+(on?'on':'')+'" aria-pressed="'+on+'">'+text+'</button>';
 }
 function renderEvent(){
  const e=eventsData[eventFor(state.topic)];
@@ -125,39 +132,53 @@ function renderEvent(){
  const choices=e.topics.length===1?'':'<div class="subtopics">'+e.topics.map((t,i)=>pill('topic',t,(t==='Agentland'?'全部作品':t.startsWith('Vol.')?t:labels[i])+' '+games.filter(x=>matchTopic(x,t)).length)).join('')+'</div>';
  return '<section class="eventbox"><div><h3>'+e.title+'</h3><p>'+(state.topic==='腾讯参赛自述'?e.self:e.desc)+'</p></div><div class="refs">'+e.links.map(([l,u])=>link(u,l,'link')).join('')+'</div>'+choices+'</section>';
 }
+const marks={'铼三实验室 · Re³ Lab':'lab','405 游局':'radio','Agentland 实验室':'bot','腾讯游戏学堂':'book'};
 function renderResources(){
  const words=state.q.trim().toLowerCase().split(/\s+/);
  matches=resources.filter(([i,n,d,links,t,id])=>(!state.q.trim()&&state.shelf==='推荐'?i!==4:state.shelf==='推荐'||shelves[i]===state.shelf)&&words.every(w=>[n,d,shelves[i],...links.flat(),t,id?find(id).alias:''].join(' ').toLowerCase().includes(w)));
- html('#title',icon('globe')+(state.q?'搜索结果':'资料导航')+'<span class="count">'+matches.length+'</span>');
+ heading(state.q?'资料搜索':'资料站',matches.length,'条', state.q?'按名称、内容和网址检索':state.shelf==='游戏与团队官网'?'访问游戏官网，了解团队和作品近况':'找开发团队、赛事名单和创作者访谈');
+ const pos=$('#cats').scrollLeft;
  html('#cats',shelves.map(t=>pill('shelf',t,t==='推荐'&&state.q?'全部资料':t)).join(''));
+ $('#cats').scrollLeft=pos;
  html('#context','');html('#more','');html('#active','');
- html('#cards',matches.map(([i,n,d,links,t,id])=>{
-  const g=find(id);
-  return '<section class="resource shelf'+i+'"><div class="over">'+(g?.pic?'<img alt="" loading="lazy" src="'+thumb(g)+'">':icon(['','pad','star','info','globe'][i]))+shelves[i]+'</div><h3>'+esc(n)+'</h3><p>'+esc(d)+'</p><div class="refs">'+links.map(([l,u])=>link(u,esc(l),'link')).join('')+'</div>'+
-   (t?'<button data-event="'+t+'">浏览 '+games.filter(x=>matchTopic(x,t)).length+' 款作品 →</button>':g?'<button data-game="'+id+'">查看游戏详情 →</button>':'')+'</section>'
- }).join('')||'<div class="noresults">此栏目下没有相关资料。<button class="outline" data-tab="资料站">查看推荐</button></div>');
+ const group=i=>{
+  const rows=matches.filter(a=>a[0]===i);
+  if(!rows.length)return '';
+  return '<section class="group group'+i+'"><h2>'+shelves[i]+'<small>'+rows.length+'</small></h2><div class="rows">'+rows.map(row=>{
+   const [,n,d,links,t,id]=row,g=find(id);
+   const mark=marks[n];
+   const art=mark?'<img class="mark" src="assets/'+mark+'.svg" alt="">':
+            g?.pic?'<img class="mini" loading="lazy" src="'+thumb(g)+'" alt="">':'';
+   const jump=t?'<button data-event="'+esc(t)+'">'+games.filter(x=>matchTopic(x,t)).length+' 款作品</button>':g?'<button data-game="'+id+'">游戏详情</button>':'';
+   return '<section class="resource">'+art+'<div class="intro"><h3>'+esc(n)+'</h3><p>'+esc(d)+'</p></div><div class="refs">'+links.map(([l,u])=>link(u,esc(l),'link')).join('')+jump+'</div></section>';
+  }).join('')+'</div></section>';
+ };
+ html('#cards',[1,2,3,4].map(group).join('')||'<div class="noresults">此栏目下没有相关资料。<button class="outline" data-tab="资料站">查看推荐</button></div>');
  $('#status').textContent=matches.length+' 条资料';
+}
+function heading(title,count,unit,text){
+ html('#title',esc(title)+'<span class="count" aria-label="'+count+unit+'">'+count+'</span>');
+ html('#summary',text);
 }
 function render(){
  const res=resourceTab(),ev=eventTab();
  document.body.classList.toggle('resources',res);document.body.classList.toggle('events',ev);
  $('#q').placeholder=res?'搜索机构、赛事、访谈、官网…':'搜索游戏、玩法、开发者…';
  $('#q').setAttribute('aria-label',$('#q').placeholder);
- $('h1').textContent=res?'AI 游戏资料站':ev?'赛事与作品集':'发现 AI 原生游戏';
- html('#summary',res?'机构 · 赛事 · 访谈 · '+games.filter(x=>x.home).length+' 个官网':ev?'按赛季与期次查作品和出处':summary);
- html('#nav',tabs.map(x=>'<button data-tab="'+x+'" class="'+(state.tab===x?'on':'')+'">'+x+'</button>').join(''));
+ html('#nav',tabs.map(x=>'<button data-tab="'+x+'" aria-current="'+(state.tab===x?'page':'false')+'" class="'+(state.tab===x?'on':'')+'">'+x+'</button>').join(''));
  html('#saved',icon('heart')+'我的收藏'+(saved.size?' '+saved.size:''));$('#saved').classList.toggle('on',state.tab==='我的收藏');
  if(res)return renderResources();
  matches=selectList(state);
- const title=state.q?'搜索结果':state.tab==='游戏库'?'探索游戏':state.tab;
- html('#title',icon('grid')+title+'<span class="count">'+matches.length+'</span>');
+ const title=state.q?'游戏搜索':state.tab==='游戏库'?'AI 游戏图鉴':state.tab;
+ const tip=ev?'按年份和期次查阅作品、获奖名单与赛事公告':state.tab==='网页试玩'?'在浏览器里打开，部分作品需要登录、横屏或键盘':state.tab==='我的收藏'?'收藏保存在当前浏览器':summary;
+ heading(title,matches.length,'款',state.q?'与「'+esc(state.q)+'」相关的游戏':tip);
  const pos=$('#cats').scrollLeft;
  html('#cats',ev?Object.entries(eventsData).map(([group,e])=>pill('topic',e.topics[0],group,e.topics.includes(state.topic))).join(''):cats.map(t=>pill('cat',t)).join(''));
  $('#cats').scrollLeft=pos;
  const current=mediaSet(state);
  const quick=socialFilters.map(t=>pill('media',t,label(t),current.includes(t))).join('');
  const scroll=$('.quick')?.scrollLeft||0;
- html('#context',(ev?renderEvent():'')+'<div class="quick"><b>资料</b>'+quick+'<small>可多选 · 灰色搜索入口不计入</small></div>');
+ html('#context',(ev?renderEvent():'')+'<div class="quick"><b>资料</b>'+quick+'<small>可多选</small></div>');
  $('.quick').scrollLeft=scroll;
  const applied=['mode','kind','ai','genre',ev?'cat':'topic'].filter(k=>state[k]!==defaults[k]);
  const amount=applied.length+current.length;
@@ -165,14 +186,14 @@ function render(){
  $('#filter').classList.toggle('on',Boolean(amount));
  let notes=applied.map(k=>'<button data-clear="'+k+'">'+label(state[k])+' ×</button>').join('');
  if(amount||(!ev&&state.cat!=='全部'))notes+='<button data-reset>清空筛选</button>';
- if(state.tab==='网页试玩')notes+='<small>部分网页游戏需要键盘、登录或横屏操作。</small>';
- if(state.tab==='我的收藏'&&saved.size)notes+='<small>收藏仅保存在当前浏览器。</small>';
  html('#active',notes);
  $('#status').textContent=matches.length+' 款游戏';
  renderCards();
 }
 function update(){
+ const focus=document.activeElement?.dataset;
  shown=16;render();history.replaceState({},'',makeUrl());
+ if(focus?.choice)Array.from(document.querySelectorAll('[data-choice]')).find(b=>b.dataset.choice===focus.choice&&b.dataset.value===focus.value)?.focus({preventScroll:true});
 }
 function save(id,btn){
  const removing=saved.has(id);if(removing)saved.delete(id);else saved.add(id);
@@ -185,6 +206,7 @@ function save(id,btn){
 function panel(title,body,x,foot=''){
  if(!dlg.open)previousFocus=document.activeElement;
  if(dlg.contains($('#toast')))document.body.append($('#toast'));
+ dlg.setAttribute('aria-label',title);
  dlg.innerHTML='<div class="dialogbar"><strong>'+title+'</strong>'+(x?bookmark(x):'')+'<button class="close" aria-label="关闭" data-close>'+icon('close')+'</button></div><div class="panelbody">'+body+'</div>'+foot;
  if(!dlg.open)dlg.showModal();
  dlg.scrollTop=0;dlg.querySelector('.close').focus({preventScroll:true});
@@ -205,7 +227,7 @@ function sourceName(u){
 }
 function guide(x){
  if(x.id==='g161')return '官网可能要求登录或邀请码，开放状态以项目方公告为准。';
- if(x.mode==='网页试玩')return (x.play.includes('playkit')?'在作品页选择「免下载试玩」。':'将前往作者提供的网页。')+'网页试玩不一定支持触控，微信内无法运行时可复制体验网址到电脑浏览器。';
+ if(x.mode==='网页试玩')return (x.play.includes('playkit')?'在作品页选择「免下载试玩」，部分作品需登录 PlayKit 账号。':'将前往作者提供的网页。')+'网页试玩不一定支持触控，微信内无法运行时可复制体验网址到电脑浏览器。';
  if(x.channel==='Steam'||x.mode==='Steam Demo')return '在电脑上用 Steam 打开。'+(x.mode==='Steam 免费'?'本体免费，游戏内可能有付费内容。':x.mode==='Steam Demo'?'这是试玩版入口。':'价格、设备与地区支持以商店为准。');
  if(x.mode==='TapTap Demo')return '前往 TapTap 查看支持的设备与客户端。部分 Demo 只支持电脑。';
  if(x.channel==='下载')return '前往作者作品页查看系统要求与下载方式。'+(x.tag.includes('Tryll Jam')?'本地模型可能需要独立显卡和较大内存。':'');
@@ -218,10 +240,13 @@ function detail(id,push=true){
  openId=id;
  if(push)history.pushState({internal:true},'',makeUrl(id));
  document.title=x.n+' · 游光岛';
- let body='<div class="tags">'+[x.cat,'AI '+x.kind,...x.facets,...x.tag].map(t=>'<span class="tag">'+esc(label(t))+'</span>').join('')+'</div><h2>'+esc(x.n)+'</h2><small>'+esc([x.dev,x.date,x.stage].filter(Boolean).join('　·　'))+'</small>';
+ let body='<h2>'+esc(x.n)+'</h2><small>'+esc([x.dev,x.date,x.stage].filter(Boolean).join('　·　'))+'</small>';
  if(x.alias)body+='<p class="caption">参赛名或别名　'+esc(x.alias)+'</p>';
  if(x.pic)body+='<img class="detailpic" src="'+thumb(x)+'" alt="'+esc(x.n)+'"><div class="caption">'+esc(x.note||'作品画面')+' · '+link(x.links[0],esc(sourceName(x.links[0])),'link')+'</div>';
- body+='<p>'+esc(x.desc)+'</p><div class="hint">'+guide(x)+'</div>';
+ body+='<p>'+esc(x.desc)+'</p><dl class="facts">';
+ const meta=[['玩法',[x.cat,...x.facets]],['AI 参与',[x.kind]],['收录',x.tag.map(label)]];
+ for(const [k,values] of meta)if(values.length)body+='<dt>'+k+'</dt><dd>'+values.map(esc).join('、')+'</dd>';
+ body+='</dl><div class="hint">'+guide(x)+'</div>';
  if(x.home)body+='<h3>'+x.homeType+'</h3>'+link(x.home,esc(new URL(x.home).hostname));
  if(x.vid.length)body+='<h3>B 站视频</h3>'+x.vid.map(([day,label,who,u,t])=>link(u,esc(label)+' · '+esc(t)+'<small>'+esc([day,who].filter(Boolean).join('　'))+'</small>')).join('');
  if(x.acc.length)body+='<h3>作者动态</h3><div class="chips">'+x.acc.map(([label,u])=>link(u,esc(label),'outline')).join('')+'</div>';
@@ -234,23 +259,29 @@ function detail(id,push=true){
  panel('游戏详情',body,x,'<div class="entry"><button data-copy="game" class="outline">'+icon('copy')+' 复制分享链接</button>'+link(url,action,'primary')+'</div>');
 }
 function about(){
- panel('关于游光岛','<h2>AI 游戏图鉴</h2><p>这里以 2026 年有公开进展的游戏、测试版本和参赛原型为主，另收录腾讯 2025 年 AI 创作赛道决赛档案。日期对应页面标明的发行、测试、展示或入围节点，不一定是游戏首次曝光的时间。</p><h3>如何挑选</h3><p>「核心」指 AI 的判断、生成或自主行动直接参与玩法。「交互」包括语音输入和评分。「扩展」包含陪伴、可选功能和创作工具。「待核」收录赛事及其他线索，尚不足以确认 AI 机制。</p><p>腾讯 2025 年 AI 创作赛道的 10 款决赛作品已收录。腾讯 2026 年 AI 游戏赛道共收到 360 份作品，本站收录了公开决赛名单中的 25 款，另将《人格牌》单列为作者自述参赛项目。'+link('https://www.geekpark.net/news/374686','查看赛后报道','link')+'</p><h3>资料标记</h3><p>有颜色的入口链接到已收录的视频、作者主页或官网。灰色的搜索链接只用游戏名发起站内检索。未找到直链不等于没有相关内容。玩法标签由编辑根据公开资料归纳。</p><h3>使用提示</h3><p>本站提供介绍和外部入口，不提供游戏安装包。部分游戏需登录、购买、申请测试权限或自行承担模型费用。收藏只存于当前浏览器。点击外部链接后由目标平台提供服务。</p><h3>图片与反馈</h3><p>游戏名称和画面归各权利人所有。缩略图供介绍和评论，出处见每款游戏详情。站点插画由 AI 生成。发现链接失效、资料错误或图片授权问题，请在 GitHub 留言。</p>'+link('https://github.com/wa1king/youguang-island/issues/new','提交游戏、纠错或联系移除','outline'));
+ panel('关于游光岛','<h2>AI 游戏图鉴</h2><p>这里以 2026 年有公开进展的游戏、测试版本和参赛原型为主，另收录腾讯 2025 年 AI 创作赛道决赛档案。日期对应页面标明的发行、测试、展示或入围节点，不一定是游戏首次曝光的时间。</p><h3>如何挑选</h3><p>「核心」指 AI 的判断、生成或自主行动直接参与玩法。「交互」包括语音输入和评分。「扩展」包含陪伴、可选功能和创作工具。「待核」收录赛事及其他线索，尚不足以确认 AI 机制。</p><p>腾讯 2025 年 AI 创作赛道的 10 款决赛作品已收录。腾讯 2026 年 AI 游戏赛道共收到 360 份作品，本站收录了公开决赛名单中的 25 款，另将《人格牌》单列为作者自述参赛项目。'+link('https://www.geekpark.net/news/374686','查看赛后报道','link')+'</p><h3>资料标记</h3><p>蓝色链接可直达已收录的视频、作者主页或官网。带放大镜的灰色链接会用游戏名在对应平台搜索。未找到直链不等于没有相关内容。玩法标签由编辑根据公开资料归纳。</p><h3>使用提示</h3><p>本站提供介绍和外部入口，不提供游戏安装包。部分游戏需登录、购买、申请测试权限或自行承担模型费用。收藏只存于当前浏览器。点击外部链接后由目标平台提供服务。</p><h3>图片与反馈</h3><p>游戏名称和画面归各权利人所有。缩略图供介绍和评论，出处见每款游戏详情。发现链接失效、资料错误或图片授权问题，请在 GitHub 留言。</p>'+link('https://github.com/wa1king/youguang-island/issues/new','提交游戏、纠错或联系移除','outline'));
 }
 function filters(){
  const groups=[['media','资料入口 · 同时满足所选条件',socialFilters],['ai','AI 玩法',options.ai],['genre','细分玩法',options.genre],['cat','玩法类型',cats],['mode','体验方式',modes],['kind','AI 参与程度',kinds],['topic','赛事与作品集',topics.filter(t=>!socialFilters.includes(t)&&(!eventTab()||eventFor(t))) ]].filter(([k])=>!(state.tab==='网页试玩'&&k==='mode'));
  const draft={...state};
  function show(){
   panel('筛选游戏',groups.map(([k,l,arr])=>'<h3>'+l+'</h3><div class="chips">'+arr.map(t=>'<button class="outline '+((k==='media'?mediaSet(draft).includes(t):t===draft[k])?'on':'')+'" data-draft="'+k+'" data-value="'+t+'">'+label(t)+'</button>').join('')+'</div>').join(''),null,'<div class="entry"><button class="outline" id="clearAll">清空筛选</button><button class="primary" id="apply">查看 '+selectList(draft).length+' 款游戏</button></div>');
-  dlg.querySelectorAll('[data-draft]').forEach(b=>b.onclick=()=>{if(b.dataset.draft==='media')toggleMedia(draft,b.dataset.value);else draft[b.dataset.draft]=b.dataset.value;let top=dlg.scrollTop;show();dlg.scrollTop=top});
+  dlg.querySelectorAll('[data-draft]').forEach(b=>b.onclick=()=>{if(b.dataset.draft==='media')toggleMedia(draft,b.dataset.value);else draft[b.dataset.draft]=b.dataset.value;let top=dlg.scrollTop;show();dlg.scrollTop=top;Array.from(dlg.querySelectorAll('[data-draft]')).find(n=>n.dataset.draft===b.dataset.draft&&n.dataset.value===b.dataset.value)?.focus({preventScroll:true})});
   $('#clearAll').onclick=()=>{groups.forEach(([k])=>draft[k]=defaults[k]);if(eventTab())draft.topic=state.topic;show()};
   $('#apply').onclick=()=>{state=draft;dismiss();update()};
  }
  show();
 }
 function fromLocation(){
- readUrl();openId='';if(dlg.open)dlg.close();document.title='游光岛 · AI 游戏图鉴';render();
+ const back=!!openId,oldShown=shown;
+ readUrl();openId='';if(dlg.open)dlg.close();shown=back?oldShown:16;document.title='游光岛 · AI 游戏图鉴';render();revealChoice();
  const id=new URLSearchParams(location.search).get('game');if(find(id))detail(id,false);
+ else if(back&&previousFocus?.dataset?.game)document.querySelector('[data-game="'+previousFocus.dataset.game+'"]')?.focus({preventScroll:true});
 }
+function revealChoice(){for(const sel of ['#cats','.quick','.subtopics']){
+ const el=$(sel+' .on');
+ if(el && el.parentElement.scrollWidth>el.parentElement.clientWidth)el.parentElement.scrollLeft=el.offsetLeft-15;
+}}
 $('#q').oninput=e=>{state.q=e.target.value;update()};
 $('#sort').onchange=e=>{state.sort=e.target.value;update()};
 $('#home').onclick=e=>{e.preventDefault();resetNav('游戏库')};
@@ -290,6 +321,6 @@ dlg.addEventListener('close',()=>{const n=$('#toast');if(dlg.contains(n)){docume
 dlg.onclick=e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)dismiss()}};
 window.addEventListener('popstate',fromLocation);
 document.onkeydown=e=>{if(e.key==='/'&&!dlg.open&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}};
-html('#mag',icon('search'));html('.sort span',icon('sort'));html('#random',icon('dice')+'随机玩玩');html('#about',icon('info'));
-const summary='收录 <b>'+games.length+'</b> 款<span>游戏与原型</span> · <b>'+games.filter(x=>x.mode==='网页试玩').length+'</b> 款网页试玩<span>　·　<b>'+games.filter(x=>x.mode.includes('Demo')).length+'</b> 款 Demo</span>';
+html('#mag',icon('search'));html('.sort span',icon('sort'));html('#random',icon('dice')+'随机玩');html('#about',icon('info'));
+const summary=games.filter(x=>x.mode==='网页试玩').length+' 款有网页入口，'+games.filter(x=>x.mode.includes('Demo')).length+' 款提供 Demo';
 fromLocation();
