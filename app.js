@@ -249,13 +249,13 @@ function copyControl(x){
  if(!x.play)return '<button class="outline" data-copy="game">'+icon('copy')+' 复制介绍页链接</button>';
  const address=x.play.includes('steampowered.com')?'Steam 商店':x.mode==='网页试玩'?'网页试玩地址':x.mode.includes('下载')?'作品下载页':x.mode+'页面';
  return '<details class="copyChoice"><summary class="outline">'+icon('copy')+'复制链接</summary>'+
-  '<div class="copyOptions"><button data-copy="game">游光岛介绍页</button><button data-copy="play">'+esc(address)+'</button></div></details>';
+  '<div class="copyOptions"><button data-copy="game">walking游戏站介绍页</button><button data-copy="play">'+esc(address)+'</button></div></details>';
 }
 function detail(id,push=true){
  const x=find(id);if(!x)return;
  openId=id;
  if(push)history.pushState({internal:true},'',makeUrl(id));
- document.title=x.n+' · 游光岛';
+ document.title=x.n+' · walking游戏站';
  let body='<h2>'+esc(x.n)+'</h2><small>'+esc([x.dev,x.date,x.stage].filter(Boolean).join('　·　'))+'</small>';
  if(x.alias)body+='<p class="caption">参赛名或别名　'+esc(x.alias)+'</p>';
  if(x.pic)body+='<img class="detailpic" src="'+thumb(x)+'" alt="'+esc(x.n)+'"><div class="caption">'+esc(x.note||'作品画面')+' · '+link(x.links[0],esc(sourceName(x.links[0])),'link')+'</div>';
@@ -274,7 +274,7 @@ function detail(id,push=true){
  panel('游戏详情',body,x,'<div class="entry">'+copyControl(x)+link(url,action,'primary')+'</div>');
 }
 function about(){
- panel('关于游光岛','<h2>AI 游戏图鉴</h2><p>这里以 2026 年有公开进展的游戏、测试版本和参赛原型为主，另收录腾讯 2025 年 AI 创作赛道决赛档案。日期对应页面标明的发行、测试、展示或入围节点，不一定是游戏首次曝光的时间。</p><h3>如何挑选</h3><p>「核心」指 AI 的判断、生成或自主行动直接参与玩法。「交互」包括语音输入和评分。「扩展」包含陪伴、可选功能和创作工具。「待核」收录赛事及其他线索，尚不足以确认 AI 机制。</p><p>腾讯 2025 年 AI 创作赛道的 10 款决赛作品已收录。腾讯 2026 年 AI 游戏赛道共收到 360 份作品，本站收录了公开决赛名单中的 25 款，另将《人格牌》单列为作者自述参赛项目。'+link('https://www.geekpark.net/news/374686','查看赛后报道','link')+'</p><h3>资料标记</h3><p>蓝色链接可直达已收录的视频、作者主页或官网。带放大镜的灰色链接会用游戏名在对应平台搜索。未找到直链不等于没有相关内容。玩法标签由编辑根据公开资料归纳。</p><h3>使用提示</h3><p>本站提供介绍和外部入口，不提供游戏安装包。部分游戏需登录、购买、申请测试权限或自行承担模型费用。收藏只存于当前浏览器。点击外部链接后由目标平台提供服务。</p><h3>图片与反馈</h3><p>游戏名称和画面归各权利人所有。缩略图供介绍和评论，出处见每款游戏详情。发现链接失效、资料错误或图片授权问题，请在 GitHub 留言。</p>'+link('https://github.com/wa1king/youguang-island/issues/new','提交游戏、纠错或联系移除','outline'));
+ panel('关于walking游戏站','<h2>AI 游戏图鉴</h2><p>这里以 2026 年有公开进展的游戏、测试版本和参赛原型为主，另收录腾讯 2025 年 AI 创作赛道决赛档案。日期对应页面标明的发行、测试、展示或入围节点，不一定是游戏首次曝光的时间。</p><h3>如何挑选</h3><p>「核心」指 AI 的判断、生成或自主行动直接参与玩法。「交互」包括语音输入和评分。「扩展」包含陪伴、可选功能和创作工具。「待核」收录赛事及其他线索，尚不足以确认 AI 机制。</p><p>腾讯 2025 年 AI 创作赛道的 10 款决赛作品已收录。腾讯 2026 年 AI 游戏赛道共收到 360 份作品，本站收录了公开决赛名单中的 25 款，另将《人格牌》单列为作者自述参赛项目。'+link('https://www.geekpark.net/news/374686','查看赛后报道','link')+'</p><h3>资料标记</h3><p>蓝色链接可直达已收录的视频、作者主页或官网。带放大镜的灰色链接会用游戏名在对应平台搜索。未找到直链不等于没有相关内容。玩法标签由编辑根据公开资料归纳。</p><h3>使用提示</h3><p>本站提供介绍和外部入口，不提供游戏安装包。部分游戏需登录、购买、申请测试权限或自行承担模型费用。收藏只存于当前浏览器。点击外部链接后由目标平台提供服务。</p><h3>图片与反馈</h3><p>游戏名称和画面归各权利人所有。缩略图供介绍和评论，出处见每款游戏详情。发现链接失效、资料错误或图片授权问题，请在 GitHub 留言。</p>'+link('https://github.com/wa1king/youguang-island/issues/new','提交游戏、纠错或联系移除','outline'));
 }
 function filters(){
  const groups=[['media','资料入口 · 同时满足所选条件',socialFilters],['ai','AI 玩法',options.ai],['genre','细分玩法',options.genre],['cat','玩法类型',cats],['mode','体验方式',modes],['kind','AI 参与程度',kinds],['topic','赛事与作品集',topics.filter(t=>!socialFilters.includes(t)&&(!eventTab()||eventFor(t))) ]].filter(([k])=>!(state.tab==='网页试玩'&&k==='mode'));
@@ -289,7 +289,7 @@ function filters(){
 }
 function fromLocation(){
  const back=!!openId,oldShown=shown;
- readUrl();openId='';if(dlg.open)dlg.close();shown=back?oldShown:16;document.title='游光岛 · AI 游戏图鉴';render();revealChoice();
+ readUrl();openId='';if(dlg.open)dlg.close();shown=back?oldShown:16;document.title='walking游戏站 · AI 游戏图鉴';render();revealChoice();
  const id=new URLSearchParams(location.search).get('game');if(find(id))detail(id,false);
  else if(back&&previousFocus?.dataset?.game)document.querySelector('[data-game="'+previousFocus.dataset.game+'"]')?.focus({preventScroll:true});
 }
@@ -350,7 +350,7 @@ dlg.addEventListener('focusin',e=>{
  const menu=dlg.querySelector('.copyChoice[open]');
  if(menu&&!menu.contains(e.target))menu.open=false;
 });
-dlg.addEventListener('close',()=>{const n=$('#toast');if(dlg.contains(n)){document.body.append(n);n.textContent=''}if(!openId)document.title='游光岛 · AI 游戏图鉴'});
+dlg.addEventListener('close',()=>{const n=$('#toast');if(dlg.contains(n)){document.body.append(n);n.textContent=''}if(!openId)document.title='walking游戏站 · AI 游戏图鉴'});
 dlg.onclick=e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)dismiss()}};
 window.addEventListener('popstate',fromLocation);
 document.onkeydown=e=>{if(e.key==='/'&&!dlg.open&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}};

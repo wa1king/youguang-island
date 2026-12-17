@@ -1,4 +1,4 @@
-# 游光岛
+# walking游戏站
 
 [AI 游戏图鉴](https://wa1king.github.io/youguang-island/) 是面向手机和桌面浏览器的中文游戏导航。按玩法、体验方式、赛事和视频查找游戏，也可以收藏或分享单个条目。
 

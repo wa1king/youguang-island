@@ -15,10 +15,10 @@ button:disabled{opacity:.65;cursor:default}
 .bar,.brand,nav,.actions,button,.banner,.heading,.tools,.sort,#searchbox,.quick,.pills,.refs,.subtopics,.game-title,.cardfoot,.media,.mode,.badges,.chips,.tags,.entry,footer,footer div,.link,.outline,.primary{display:flex;align-items:center}
 header{border-bottom:1px solid var(--line)}
 .bar{height:72px;gap:28px}
-.brand{gap:9px;font-size:25px;letter-spacing:.02em;font-weight:900;color:#101f43;white-space:nowrap;margin-right:14px}
+.brand{gap:9px;font-size:24px;letter-spacing:-.015em;font-weight:900;color:#101f43;white-space:nowrap;margin-right:14px}
 .brand img{width:36px;image-rendering:pixelated}
 nav{gap:32px;height:100%}
-nav button{position:relative;height:100%;font-size:16px;font-weight:600}
+nav button{white-space:nowrap;position:relative;height:100%;font-size:16px;font-weight:600}
 nav .on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--blue)}
 nav .on,button:hover,footer a:hover,.actions button.on,.pill.on,.tools .on,.link,.refs button{color:var(--blue)}
 #searchbox{margin-left:auto;gap:10px;width:clamp(220px,24vw,330px);height:39px;padding:0 12px;background:var(--paper);border-radius:7px;color:var(--muted);font-size:14px}
@@ -27,7 +27,7 @@ nav .on,button:hover,footer a:hover,.actions button.on,.pill.on,.tools .on,.link
 #q::placeholder{color:#657186}
 kbd{font:13px/19px system-ui;background:white;padding:0 6px;border:1px solid var(--line);border-radius:4px}
 .actions{gap:20px;font-size:14px}
-.actions button{height:40px;gap:7px}
+.actions button{white-space:nowrap;height:40px;gap:7px}
 .banner{justify-content:space-between;min-height:168px;overflow:hidden}
 .banner img{width:min(52%,605px);height:auto;display:block}
 .headline{min-width:0;padding:12px 0}
@@ -201,7 +201,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:670px){
  .wrap{width:calc(100% - 32px)}
  .bar{grid-template-columns:1fr auto;gap:0}
- .actions{gap:17px}.brand{font-size:22px}
+ .actions{gap:17px}.brand{font-size:21px}
  nav{height:46px}
  #searchbox{grid-column:1/-1;grid-row:3;width:100%;margin:13px 0 0;height:40px;gap:10px}
  #q{font-size:16px}#q::placeholder{font-size:14px}
@@ -305,3 +305,12 @@ body:has(dialog[open]){overflow:hidden}
  .authorLine .link{font-size:13px}.authorLine{column-gap:10px}
  .copyChoice summary{font-size:13px}.copyChoice summary svg{display:none}
 }
+
+@media(min-width:1021px) and (max-width:1080px){
+ .bar{gap:14px}nav{gap:17px}.brand{margin:0;font-size:22px}
+}
+@media(max-width:380px){
+ .brand{font-size:18px;gap:5px}.brand img{width:26px}
+ .actions{gap:10px;font-size:13px}.actions button{gap:4px}
+}
+@media(max-width:340px){.actions{gap:8px;font-size:12px}.brand{font-size:17px}}
