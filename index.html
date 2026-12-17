@@ -1,31 +1,36 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="day">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>walking游戏站 · AI 游戏图鉴</title>
 <meta name="description" content="按玩法查找 AI 游戏、实机视频、小红书主页和官网。浏览腾讯历年赛事、Agentland 作品集、机构和访谈。">
-<meta property="og:site_name" content="walking游戏站"><meta property="og:title" content="walking游戏站 · AI 游戏图鉴"><meta property="og:description" content="独立游戏、网页试玩、赛事作品与开发者原型"><meta property="og:image" content="https://wa1king.github.io/youguang-island/assets/share.jpg?v=2">
-<meta name="theme-color" content="#15121f"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="walking游戏站，戴耳机的小猫走向黄昏的街机店">
-<script>try{if(localStorage.getItem('walking-theme')==='day'){document.documentElement.dataset.theme='day';document.querySelector('meta[name=theme-color]').content='#faf9fc'}}catch{}</script>
+<meta property="og:site_name" content="walking游戏站"><meta property="og:title" content="walking游戏站 · AI 游戏图鉴"><meta property="og:description" content="独立游戏、网页试玩、赛事作品与开发者原型"><meta property="og:image" content="https://wa1king.github.io/youguang-island/assets/share.jpg?v=3">
+<meta name="theme-color" content="#ffffff"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 游戏图鉴，海岸与灯塔">
+<script>try{if(localStorage.getItem('walking-appearance')==='night'){document.documentElement.dataset.theme='night';document.querySelector('meta[name=theme-color]').content='#15121f'}}catch{}</script>
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="assets/walking.png"><link rel="stylesheet" href="style.css?v=8">
+<link rel="icon" href="assets/walking.png"><link rel="stylesheet" href="style.css?v=9">
 </head><body>
 <header><div class="wrap bar">
 <a href="#" class="brand" id="home" aria-label="返回首页"><img src="assets/walking.png" alt=""></a>
 <nav id="nav" aria-label="主导航"></nav>
 <label id="searchbox"><span id="mag"></span><input id="q" placeholder="搜索游戏、玩法、开发者…" aria-label="搜索游戏、玩法、开发者" type="search" maxlength="100" autocomplete="off"><kbd>/</kbd></label>
-<div class="actions"><button id="saved"></button><button id="theme" aria-label="切换浅色"></button><button id="about" aria-label="关于本站" title="关于本站"></button></div></div></header>
+<div class="actions">
+<button id="saved" title="我的收藏"></button>
+<details id="options">
+ <summary aria-label="更多操作" title="更多操作"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="20" cy="12" r="1.9"/></svg></summary>
+ <div class="optionsList"><button id="random"></button><button id="theme"></button><button id="about"></button></div>
+</details>
+</div></div></header>
 <main class="wrap">
 <h1 class="sr" id="title">AI 游戏图鉴</h1>
-<section id="spotlight" aria-label="精选网页试玩" hidden></section>
 <section class="library"><div class="heading">
 <div class="pills" id="cats" aria-label="分类"></div>
-<div class="tools"><button id="random" title="随机挑选一款有体验入口的游戏"></button><button id="filter"></button><label class="sort"><span></span><select id="sort" aria-label="排序方式"><option value="">推荐排序</option><option value="date">最近公开</option><option value="name">名称排序</option></select></label></div></div>
+<button id="filter" aria-haspopup="dialog"></button></div>
 <div id="context"></div><div id="active"></div><div id="status" aria-live="polite" class="sr"></div>
 <div class="cards" id="cards"></div>
 <div id="more"></div></section></main>
 <footer class="wrap"><div><img src="assets/walking.png" alt=""><span>2026.12.17 更新</span></div><a href="https://github.com/wa1king/youguang-island/issues/new" target="_blank" rel="noopener noreferrer">提交游戏或纠错 ↗</a></footer>
 <dialog id="panel" aria-label="详情"></dialog><div id="toast" role="status"></div>
-<noscript>请启用 JavaScript 浏览游戏。</noscript><script src="games.js?v=3"></script><script src="directory.js?v=3"></script><script src="app.js?v=9"></script>
+<noscript>请启用 JavaScript 浏览游戏。</noscript><script src="games.js?v=3"></script><script src="directory.js?v=3"></script><script src="app.js?v=10"></script>
 </body></html>
