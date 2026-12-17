@@ -131,9 +131,10 @@ function renderCards(){
  html('#more',matches.length>shown?'<button class="outline" data-more>加载更多　'+shown+' / '+matches.length+'</button>':'');
 }
 function pill(k,t,labelText=t,on=state[k]===t){
+ const total=k==='cat'&&on?'<span class="count">'+matches.length+'</span>':'';
  const shortName={'机构与社区':'机构','赛事与作品库':'赛事与作品','访谈与观察':'访谈','游戏与团队官网':'官网'}[labelText];
  const text=shortName?'<span class="full">'+esc(labelText)+'</span><span class="brief" aria-hidden="true">'+shortName+'</span>':esc(labelText);
- return '<button aria-label="'+esc(labelText)+'" data-choice="'+k+'" data-value="'+esc(t)+'" class="pill '+(on?'on':'')+'" aria-pressed="'+on+'">'+text+'</button>';
+ return '<button aria-label="'+esc(labelText)+'" data-choice="'+k+'" data-value="'+esc(t)+'" class="pill '+(on?'on':'')+'" aria-pressed="'+on+'">'+text+total+'</button>';
 }
 function renderEvent(){
  const e=eventsData[eventFor(state.topic)];
@@ -145,7 +146,6 @@ const marks={'铼三实验室 · Re³ Lab':'lab','405 游局':'radio','Agentland
 function renderResources(){
  const words=state.q.trim().toLowerCase().split(/\s+/);
  matches=resources.filter(([i,n,d,links,t,id])=>(!state.q.trim()&&state.shelf==='推荐'?i!==4:state.shelf==='推荐'||shelves[i]===state.shelf)&&words.every(w=>[n,d,shelves[i],...links.flat(),t,id?find(id).alias:''].join(' ').toLowerCase().includes(w)));
- heading(state.q?'资料搜索':'资料站',matches.length,'条', state.q?'匹配资料':state.shelf==='游戏与团队官网'?'游戏与团队官网':'机构、赛事和访谈');
  const pos=$('#cats').scrollLeft;
  html('#cats',shelves.map(t=>pill('shelf',t,t==='推荐'&&state.q?'全部资料':t)).join(''));
  $('#cats').scrollLeft=pos;
@@ -165,9 +165,25 @@ function renderResources(){
  html('#cards',[1,2,3,4].map(group).join('')||'<div class="noresults">此栏目下没有相关资料。<button class="outline" data-tab="资料站">查看推荐</button></div>');
  $('#status').textContent=matches.length+' 条资料';
 }
-function heading(title,count,unit,text){
- $('#title').textContent=title;
- html('#summary','<strong>共 <span class="count">'+count+'</span> '+unit+'</strong><span class="separator"> / </span>'+text);
+const spotlights=[
+ ['g002','怎么劝爱伦坡重新提笔？','assets/g002-play.jpg'],
+ ['g079','搜集食材，让 AI 发明新菜。'],
+ ['g073','九位邻居，谁的证词对不上？']
+];
+function renderSpotlight(){
+ const strip=$('#spotlight');
+ strip.hidden=Object.keys(defaults).some(k=>state[k]!==defaults[k]);
+ if(strip.hidden||strip.childElementCount)return;
+ for(const [id,hook,scene] of spotlights){
+  const x=find(id);
+  if(!x?.play||!x.pic||x.mode!=='网页试玩')continue;
+  const title=esc(name(x));
+  strip.insertAdjacentHTML('beforeend','<div class="pick">'+
+   '<img src="'+(scene||thumb(x))+'" alt="">'+
+   '<h2><a href="'+esc(makeUrl(id))+'" data-game="'+id+'" aria-label="查看'+title+'详情">'+title+'</a></h2>'+
+   '<p>'+esc(hook)+'</p>'+
+   '<a class="try" href="'+esc(x.play)+'" target="_blank" rel="noopener noreferrer" aria-label="网页试玩'+title+'">试玩'+icon('arrow')+'</a></div>');
+ }
 }
 function render(){
  const res=resourceTab(),ev=eventTab();
@@ -176,18 +192,18 @@ function render(){
  $('#q').setAttribute('aria-label',$('#q').placeholder);
  html('#nav',tabs.map(x=>'<button data-tab="'+x+'" aria-current="'+(state.tab===x?'page':'false')+'" class="'+(state.tab===x?'on':'')+'">'+x+'</button>').join(''));
  html('#saved',icon('heart')+'我的收藏'+(saved.size?' '+saved.size:''));$('#saved').classList.toggle('on',state.tab==='我的收藏');
+ $('#title').textContent=state.q?(res?'资料搜索':'游戏搜索'):state.tab==='游戏库'?'AI 游戏图鉴':state.tab;
+ renderSpotlight();
  if(res)return renderResources();
  matches=selectList(state);
- const title=state.q?'游戏搜索':state.tab==='游戏库'?'AI 游戏图鉴':state.tab;
- const tip=ev?'按年份查作品和奖项':state.tab==='网页试玩'?'部分需登录或横屏':state.tab==='我的收藏'?'保存在当前浏览器':summary;
- heading(title,matches.length,'款',state.q?'与「'+esc(state.q)+'」相关的游戏':tip);
  const pos=$('#cats').scrollLeft;
  html('#cats',ev?Object.entries(eventsData).map(([group,e])=>pill('topic',e.topics[0],group,e.topics.includes(state.topic))).join(''):cats.map(t=>pill('cat',t)).join(''));
  $('#cats').scrollLeft=pos;
  const current=mediaSet(state);
  const quick=socialFilters.map(t=>pill('media',t,label(t),current.includes(t))).join('');
  const scroll=$('.quick')?.scrollLeft||0;
- html('#context',(ev?renderEvent():'')+'<div class="quick"><b>资料</b>'+quick+'<small>可多选</small></div>');
+ const note=state.tab==='网页试玩'?'部分游戏需登录或横屏':state.tab==='我的收藏'?'收藏仅保存在当前浏览器':ev?matches.length+' 款游戏':'可多选';
+ html('#context',(ev?renderEvent():'')+'<div class="quick"><b>资料</b>'+quick+'<small>'+note+'</small></div>');
  $('.quick').scrollLeft=scroll;
  const applied=['mode','kind','ai','genre',ev?'cat':'topic'].filter(k=>state[k]!==defaults[k]);
  const amount=applied.length+current.length;
@@ -376,5 +392,4 @@ dlg.onclick=e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.client
 window.addEventListener('popstate',fromLocation);
 document.onkeydown=e=>{if(e.key==='/'&&!dlg.open&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}};
 html('#mag',icon('search'));html('.sort span',icon('sort'));html('#random',icon('dice')+'随机玩');html('#about',icon('info'));
-const summary='网页试玩 '+games.filter(x=>x.mode==='网页试玩').length+' 款<span class="demoTotal"><span class="separator"> / </span>Demo '+games.filter(x=>x.mode.includes('Demo')).length+' 款</span>';
 fromLocation();

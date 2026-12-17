@@ -9,7 +9,7 @@
 <meta property="og:image:alt" content="walking游戏站，戴耳机的小猫走向黄昏的街机店">
 <script>try{if(localStorage.getItem('walking-theme')==='day'){document.documentElement.dataset.theme='day';document.querySelector('meta[name=theme-color]').content='#faf9fc'}}catch{}</script>
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="assets/walking.png"><link rel="stylesheet" href="style.css?v=7"><link rel="preload" as="image" href="assets/walk.webp">
+<link rel="icon" href="assets/walking.png"><link rel="stylesheet" href="style.css?v=8">
 </head><body>
 <header><div class="wrap bar">
 <a href="#" class="brand" id="home" aria-label="返回首页"><img src="assets/walking.png" alt=""></a>
@@ -17,10 +17,8 @@
 <label id="searchbox"><span id="mag"></span><input id="q" placeholder="搜索游戏、玩法、开发者…" aria-label="搜索游戏、玩法、开发者" type="search" maxlength="100" autocomplete="off"><kbd>/</kbd></label>
 <div class="actions"><button id="saved"></button><button id="theme" aria-label="切换浅色"></button><button id="about" aria-label="关于本站" title="关于本站"></button></div></div></header>
 <main class="wrap">
-<section class="banner">
- <div class="headline"><h1 id="title"></h1><p id="summary"></p></div>
- <img src="assets/walk.webp" class="panorama" width="2172" height="724" fetchpriority="high" alt="">
-</section>
+<h1 class="sr" id="title">AI 游戏图鉴</h1>
+<section id="spotlight" aria-label="精选网页试玩" hidden></section>
 <section class="library"><div class="heading">
 <div class="pills" id="cats" aria-label="分类"></div>
 <div class="tools"><button id="random" title="随机挑选一款有体验入口的游戏"></button><button id="filter"></button><label class="sort"><span></span><select id="sort" aria-label="排序方式"><option value="">推荐排序</option><option value="date">最近公开</option><option value="name">名称排序</option></select></label></div></div>
@@ -29,5 +27,5 @@
 <div id="more"></div></section></main>
 <footer class="wrap"><div><img src="assets/walking.png" alt=""><span>2026.12.17 更新</span></div><a href="https://github.com/wa1king/youguang-island/issues/new" target="_blank" rel="noopener noreferrer">提交游戏或纠错 ↗</a></footer>
 <dialog id="panel" aria-label="详情"></dialog><div id="toast" role="status"></div>
-<noscript>请启用 JavaScript 浏览游戏。</noscript><script src="games.js?v=3"></script><script src="directory.js?v=3"></script><script src="app.js?v=8"></script>
+<noscript>请启用 JavaScript 浏览游戏。</noscript><script src="games.js?v=3"></script><script src="directory.js?v=3"></script><script src="app.js?v=9"></script>
 </body></html>
