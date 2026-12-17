@@ -69,7 +69,8 @@ const games = [
    "自主角色",
    "经营建造",
    "模拟人生"
-  ]
+  ],
+  "introBV": "BV1zsn16LEbT"
  },
  {
   "n": "混想局",
@@ -90,6 +91,13 @@ const games = [
   ],
   "note": "",
   "vid": [
+   [
+    "2026-06-05",
+    "官方介绍",
+    "蛐蛐区长",
+    "https://www.bilibili.com/video/BV1pg7C6TENV/",
+    "🗣 《混想局》 Steam Demo 上线了‼️"
+   ],
    [
     "2026-06-19",
     "自走棋试玩",
@@ -121,7 +129,8 @@ const games = [
    "生成技能",
    "内容生成",
    "对局博弈"
-  ]
+  ],
+  "introBV": "BV1pg7C6TENV"
  },
  {
   "n": "杰作前夜",
@@ -176,6 +185,13 @@ const games = [
   "note": "",
   "vid": [
    [
+    "2026-10-14",
+    "官方玩法",
+    "黑箱_无限构筑",
+    "https://www.bilibili.com/video/BV156pr6iEBe/",
+    "做了个你从未玩过的AI肉鸽...《黑箱：无限构筑》"
+   ],
+   [
     "2026-10-23",
     "技能融合试玩",
     "竹声声声",
@@ -206,7 +222,8 @@ const games = [
    "生成技能",
    "内容生成",
    "动作挑战"
-  ]
+  ],
+  "introBV": "BV156pr6iEBe"
  },
  {
   "n": "人类饲养指南",
@@ -263,7 +280,7 @@ const games = [
   "vid": [
    [
     "2026-04-08",
-    "首发 PV",
+    "官方预告",
     "神探夏洛克暗夜追踪者",
     "https://www.bilibili.com/video/BV1AiDLBrEwe/",
     "《神探夏洛克：暗夜追踪者》PV首发"
@@ -291,7 +308,8 @@ const games = [
   "facets": [
    "自由对话",
    "调查破案"
-  ]
+  ],
+  "introBV": "BV1AiDLBrEwe"
  },
  {
   "n": "叨叨巫师",
@@ -316,6 +334,13 @@ const games = [
   ],
   "note": "",
   "vid": [
+   [
+    "2026-01-11",
+    "官方实机",
+    "一点小火",
+    "https://www.bilibili.com/video/BV12G6XBxEBR/",
+    "玩法靠嘴！《叨叨巫师》完整实机PV演示"
+   ],
    [
     "2026-02-12",
     "语音对战",
@@ -351,7 +376,8 @@ const games = [
    "语音互动",
    "对局博弈",
    "卡牌构筑"
-  ]
+  ],
+  "introBV": "BV12G6XBxEBR"
  },
  {
   "n": "绘境：无穹",
@@ -374,13 +400,18 @@ const games = [
   "vid": [
    [
     "2026-08-11",
-    "先行版 PV",
+    "官方预告",
     "绘境无穹",
     "https://www.bilibili.com/video/BV1zVuv6XEPg/",
     "MC+幻兽帕鲁+MMO？什么叫二次元老婆为我建城？！首款AI沙盒模拟社会游戏 ——《绘境：无穹》先行版PV【B站AI创造公开赛】"
    ]
   ],
-  "acc": [],
+  "acc": [
+   [
+    "B站主页",
+    "https://space.bilibili.com/4194287"
+   ]
+  ],
   "id": "g007",
   "cat": "模拟经营",
   "short": "把空岛变成城镇，和有自己生活的同伴一起经营。",
@@ -391,7 +422,8 @@ const games = [
    "自主角色",
    "动态剧情",
    "经营建造"
-  ]
+  ],
+  "introBV": "BV1zVuv6XEPg"
  },
  {
   "n": "森林热搜 Forest Trending",
@@ -477,6 +509,13 @@ const games = [
   "note": "",
   "vid": [
    [
+    "2026-12-01",
+    "官方预告",
+    "亲爱的嫌疑人",
+    "https://www.bilibili.com/video/BV1DY1RzME7W/",
+    "【推理独立游戏】《亲爱的嫌疑人》Demo先行预告片"
+   ],
+   [
     "2026-08-21",
     "试玩实况·上下集",
     "我叫李期安",
@@ -512,7 +551,8 @@ const games = [
    "自由对话",
    "调查破案",
    "语言解谜"
-  ]
+  ],
+  "introBV": "BV1DY1RzME7W"
  },
  {
   "n": "共鸣计划",
@@ -543,7 +583,12 @@ const games = [
     "少女，乐队与...胡辣汤？AI原生少女乐队养成模拟《共鸣计划》游戏预告"
    ]
   ],
-  "acc": [],
+  "acc": [
+   [
+    "B站主页",
+    "https://space.bilibili.com/3706996677151123"
+   ]
+  ],
   "id": "g014",
   "cat": "模拟经营",
   "short": "招募有记忆的乐队成员，把排练和日常经历写成歌。",
@@ -553,7 +598,8 @@ const games = [
    "记忆养成",
    "内容生成",
    "音乐节奏"
-  ]
+  ],
+  "introBV": "BV1pHJn67EMj"
  },
  {
   "n": "历史模拟器：崇祯",
@@ -594,7 +640,12 @@ const games = [
     "48元买断+Token内购：第一款AI原生游戏值不值？——《历史模拟器：崇祯》深度评测"
    ]
   ],
-  "acc": [],
+  "acc": [
+   [
+    "B站主页",
+    "https://space.bilibili.com/3691006553753921"
+   ]
+  ],
   "id": "g009",
   "cat": "模拟经营",
   "short": "重回明末，亲拟诏书，看看群臣将怎样回应。",
@@ -604,7 +655,8 @@ const games = [
    "自由对话",
    "自主角色",
    "历史推演"
-  ]
+  ],
+  "introBV": "BV1x4dABoEhh"
  },
  {
   "n": "神人猎头公司",
@@ -827,7 +879,12 @@ const games = [
     "腾讯游戏创作大赛作品——《人格牌》PV"
    ]
   ],
-  "acc": [],
+  "acc": [
+   [
+    "B站主页",
+    "https://space.bilibili.com/1894983351"
+   ]
+  ],
   "id": "g001",
   "cat": "策略卡牌",
   "short": "让你的出牌习惯，变成下一局的特殊能力。",
@@ -839,7 +896,8 @@ const games = [
    "规则变化",
    "对局博弈",
    "卡牌构筑"
-  ]
+  ],
+  "introBV": "BV1yZen6XE7i"
  },
  {
   "n": "寻味餐车",
@@ -891,6 +949,13 @@ const games = [
   "vid": [
    [
     "2026-09-24",
+    "官方首发",
+    "不问凡尘制作组",
+    "https://www.bilibili.com/video/BV1HMaw6tECS/",
+    "不打坐不闭关照样成仙，非正经3D修仙《不问凡尘》 今日19.9震撼首发！"
+   ],
+   [
+    "2026-09-24",
     "抢先体验试玩",
     "菠萝柚王子",
     "https://www.bilibili.com/video/BV1tZh46TEZw/",
@@ -915,7 +980,8 @@ const games = [
   "facets": [
    "自由对话",
    "修仙养成"
-  ]
+  ],
+  "introBV": "BV1HMaw6tECS"
  },
  {
   "n": "The Tarot Guide",
@@ -2343,6 +2409,13 @@ const games = [
   "note": "",
   "vid": [
    [
+    "2026-08-13",
+    "官方预告",
+    "AI2U猫娘女友",
+    "https://www.bilibili.com/video/BV1iMgW6HE8R/",
+    "AI2U：与你直到世界尽头 — 1.0 正式版预告"
+   ],
+   [
     "2025-06-21",
     "实况",
     "老番茄",
@@ -2371,7 +2444,8 @@ const games = [
    "自由对话",
    "生存逃脱",
    "恋爱互动"
-  ]
+  ],
+  "introBV": "BV1iMgW6HE8R"
  },
  {
   "n": "智探",
@@ -3200,7 +3274,7 @@ const games = [
   "vid": [
    [
     "2026-11-16",
-    "试玩版 PV",
+    "官方预告",
     "失真唱片店",
     "https://www.bilibili.com/video/BV1k7sP6CEFq/",
     "失真唱片店| 独立游戏Demo PV | UE5自由捏脸番茄钟陪伴游戏"
@@ -3222,6 +3296,10 @@ const games = [
   ],
   "acc": [
    [
+    "B站主页",
+    "https://space.bilibili.com/3744977137962493"
+   ],
+   [
     "小红书主页",
     "https://www.xiaohongshu.com/user/profile/68da5c040000000037030568"
    ]
@@ -3234,7 +3312,8 @@ const games = [
   "facets": [
    "自由对话",
    "音乐节奏"
-  ]
+  ],
+  "introBV": "BV1k7sP6CEFq"
  },
  {
   "n": "霓夏：在你身边",
@@ -3527,15 +3606,15 @@ const games = [
   "vid": [
    [
     "2026-02-14",
-    "介绍",
-    "",
+    "官方介绍",
+    "猫娘计划",
     "https://www.bilibili.com/video/BV18pZ7ByEeB/",
-    "猫娘计划 Steam 版"
+    "Steam免费！快来领取你的专属AI猫娘吧～「猫娘计划」link start！"
    ],
    [
     "2026-06-30",
     "版本更新",
-    "",
+    "猫娘计划",
     "https://www.bilibili.com/video/BV1HcKZ6JEvv/",
     "0.8.3 新功能速览"
    ]
@@ -3555,7 +3634,8 @@ const games = [
   "homeType": "游戏官网",
   "facets": [
    "桌面陪伴"
-  ]
+  ],
+  "introBV": "BV18pZ7ByEeB"
  },
  {
   "n": "我的AI世界",
@@ -3839,7 +3919,15 @@ const games = [
    "Steam"
   ],
   "note": "",
-  "vid": [],
+  "vid": [
+   [
+    "2026-03-27",
+    "官方预告",
+    "watchmanstudio",
+    "https://www.bilibili.com/video/BV1PRXKBsEGn/",
+    "《白蛇之子》pv第二弹暨ea版本预告，欢迎品鉴demo【我在B站做游戏-AI游戏赛道】"
+   ]
+  ],
   "acc": [
    [
     "小红书主页",
@@ -3858,7 +3946,8 @@ const games = [
   "facets": [
    "对局博弈",
    "卡牌构筑"
-  ]
+  ],
+  "introBV": "BV1PRXKBsEGn"
  },
  {
   "n": "魔蒸复国战",
@@ -4429,21 +4518,26 @@ const games = [
   "note": "产品页配图",
   "vid": [
    [
+    "2026-07-27",
+    "官方实机",
+    "敲敲连接",
+    "https://www.bilibili.com/video/BV1oG3w6wEB4/",
+    "《动物去哪儿》实机宣传片：领养一只小猫，等Ta把真实世界走成旅行故事，把远方带回来~"
+   ],
+   [
     "2026-06-11",
     "实机与招募",
     "敲敲连接",
     "https://www.bilibili.com/video/BV1q4EY6BEyR/",
     "基于真实地理位置的旅行游戏——《动物去哪儿》实机演示，这是属于你的云旅行小伙伴。在真实世界的另一个次元，小动物们旅行、冒险、交朋友，并把世界带回给我们"
-   ],
-   [
-    "2026-07-27",
-    "旅行实机",
-    "敲敲连接",
-    "https://www.bilibili.com/video/BV1oG3w6wEB4/",
-    "《动物去哪儿》实机宣传片：领养一只小猫，等Ta把真实世界走成旅行故事，把远方带回来~"
    ]
   ],
-  "acc": [],
+  "acc": [
+   [
+    "B站主页",
+    "https://space.bilibili.com/3691009988888622"
+   ]
+  ],
   "id": "g138",
   "cat": "模拟经营",
   "short": "真实地理旅行、日记和动物社交。",
@@ -4453,7 +4547,8 @@ const games = [
   "homeType": "游戏官网",
   "facets": [
    "旅行收集"
-  ]
+  ],
+  "introBV": "BV1oG3w6wEB4"
  },
  {
   "n": "小匕首",
@@ -5010,13 +5105,18 @@ const games = [
   "vid": [
    [
     "2026-08-02",
-    "预约介绍",
+    "研发合投",
     "火海偷天与 AI小镇星原",
     "https://www.bilibili.com/video/BV19a396gEQT/",
     "Ai小镇星原——新一代AI智能体游戏+玩家共创+模拟生活，现已开启预约"
    ]
   ],
-  "acc": [],
+  "acc": [
+   [
+    "B站主页",
+    "https://space.bilibili.com/3546947388443562"
+   ]
+  ],
   "id": "g158",
   "cat": "模拟经营",
   "short": "自主居民小镇，可用一句话描述互动剧场。",
@@ -5047,6 +5147,13 @@ const games = [
   "note": "",
   "vid": [
    [
+    "2026-06-26",
+    "作者演示",
+    "琪猫猫来了全秒了",
+    "https://www.bilibili.com/video/BV1uH7q6vEQ9/",
+    "我好像让纸片人「活」过来了【邻舍.EXE——本地无限制AI 引擎】"
+   ],
+   [
     "2026-09-27",
     "小镇开发日志",
     "琪猫猫来了全秒了",
@@ -5054,7 +5161,12 @@ const games = [
     "🤯这一定是一个不同以往的浪漫AI小镇♪~【超自定义的素材生成】【邻舍3.5】"
    ]
   ],
-  "acc": [],
+  "acc": [
+   [
+    "B站主页",
+    "https://space.bilibili.com/632137"
+   ]
+  ],
   "id": "g159",
   "cat": "模拟经营",
   "short": "本地 AI 角色互动与自定义小镇。",
@@ -5062,7 +5174,8 @@ const games = [
   "facets": [
    "自由对话",
    "模拟人生"
-  ]
+  ],
+  "introBV": "BV1uH7q6vEQ9"
  },
  {
   "id": "g160",
@@ -5076,10 +5189,10 @@ const games = [
   "vid": [
    [
     "2026-07-05",
-    "试玩版发布",
-    "",
+    "官方介绍",
+    "千夜之书1001",
     "https://www.bilibili.com/video/BV1eSMu6gEwB/",
-    "在 1001 夜里讲故事"
+    "在1001夜里讲故事！AI原生游戏《千夜之书1001》Demo上线"
    ]
   ],
   "acc": [
@@ -5115,7 +5228,8 @@ const games = [
    "自由对话",
    "动态剧情",
    "语言解谜"
-  ]
+  ],
+  "introBV": "BV1eSMu6gEwB"
  },
  {
   "id": "g161",
@@ -5129,10 +5243,10 @@ const games = [
   "vid": [
    [
     "2025-08-25",
-    "宣传片分享",
+    "玩家分享",
     "小千与世界",
     "https://www.bilibili.com/video/BV14eexzREWH/",
-    "Aivilization 游戏宣传"
+    "Aivilization 游戏宣传片分享"
    ]
   ],
   "acc": [],
@@ -5207,6 +5321,13 @@ const games = [
   "dev": "Battlecry Studio",
   "vid": [
    [
+    "2025-11-21",
+    "官方预告",
+    "BC独游工作室",
+    "https://www.bilibili.com/video/BV1dyyMB8E4R/",
+    "诡秘推理 终极预告PV发布！正式定档11月27日！"
+   ],
+   [
     "2025-11-29",
     "评测",
     "小比邻星",
@@ -5248,7 +5369,8 @@ const games = [
   "facets": [
    "自由对话",
    "调查破案"
-  ]
+  ],
+  "introBV": "BV1dyyMB8E4R"
  },
  {
   "id": "g164",
@@ -5394,9 +5516,16 @@ const games = [
   "dev": "wastudio",
   "vid": [
    [
+    "2026-01-08",
+    "官方实机",
+    "遥远行星建造师",
+    "https://www.bilibili.com/video/BV1F8iDBaE7m/",
+    "【独游首曝】《遥远行星：建造师》Demo试玩版实机玩法演示！"
+   ],
+   [
     "2026-01-09",
     "实机",
-    "",
+    "篝火营地视频",
     "https://www.bilibili.com/video/BV1XLrABPER1/",
     "遥远行星：建造师 Demo 演示"
    ],
@@ -5437,6 +5566,7 @@ const games = [
    "记忆养成",
    "社交推演",
    "经营建造"
-  ]
+  ],
+  "introBV": "BV1F8iDBaE7m"
  }
 ];

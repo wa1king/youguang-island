@@ -1,4 +1,11 @@
 'use strict';
+// 仅置顶核实过的团队或作者介绍，其他视频保留编辑顺序。
+for(const game of games){
+ if(!game.introBV)continue;
+ const index=game.vid.findIndex(v=>v[3]==='https://www.bilibili.com/video/'+game.introBV+'/');
+ if(index>0)game.vid.unshift(...game.vid.splice(index,1));
+}
+
 const $=q=>document.querySelector(q), html=(q,s)=>$(q).innerHTML=s;
 const shapes={
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/>',
@@ -43,7 +50,7 @@ function entries(x){
  const bv=x.vid[0]?.[3],b=profile(x,'B站'),r=profile(x,'小红书');
  const item=(u,txt,cls,desc)=>'<a target="_blank" rel="noopener noreferrer" class="'+cls+'" href="'+esc(u)+'" title="'+esc(desc)+'" aria-label="'+esc(x.n+' · '+desc)+'">'+(cls==='lookup'?icon('search'):'')+txt+'</a>';
  return '<div class="media">'+
- (bv?item(bv,'B站 '+x.vid.length,'bv','观看首条视频，详情内有全部视频'):b?item(b,'B站主页','bv','打开 B 站主页'):item(searchFor(x,true),'B站','lookup','在 B 站搜索'))+
+ (bv?item(bv,'B站 '+x.vid.length,'bv','观看'+x.vid[0][1]+' · '+x.vid[0][4]):b?item(b,'B站主页','bv','打开 B 站主页'):item(searchFor(x,true),'B站','lookup','在 B 站搜索'))+
  (r?item(r,'小红书主页','red','打开小红书作者主页'):item(searchFor(x,false),'小红书','lookup','在小红书搜索'))+
  (x.home?item(x.home,'官网','official','前往'+x.homeType):'')+'</div>';
 }
@@ -113,14 +120,14 @@ function card(x){
  const type=x.channel, web=type==='网页试玩';
  let ico=web?'globe':type==='下载'?'download':type==='资讯'?'info':type==='试玩版'?'play':'arrow';
  const title='<h3><a href="'+esc(makeUrl(x.id))+'" data-game="'+x.id+'">'+esc(name(x))+'</a></h3>';
- const image=x.pic?'<img loading="lazy" decoding="async" src="'+thumb(x)+'" alt="'+esc(name(x))+' 画面">':'<img class="empty" src="assets/cat.svg" alt="暂无画面">';
+ const image=x.pic?'<img loading="lazy" decoding="async" src="'+thumb(x)+'" alt="'+esc(name(x))+' 画面">':'<img class="empty" src="assets/walking.png" alt="暂无画面">';
  const mode=icon(ico)+esc(x.mode);
  const action=x.play?'<a class="mode" target="_blank" rel="noopener noreferrer" href="'+esc(x.play)+'" aria-label="'+esc(name(x)+' '+x.mode)+'">'+mode+'</a>':'<span class="mode view">'+mode+'</span>';
  return '<article data-id="'+x.id+'"><figure>'+image+'</figure><div class="info"><div class="game-title">'+title+(x.pick?'<span class="flag" title="精选" aria-label="精选">'+icon('star')+'</span>':'')+bookmark(x)+'</div>'+
  '<p>'+esc(x.short)+'</p>'+badges(x)+'<div class="cardfoot">'+entries(x)+action+'</div></div></article>';
 }
 function renderCards(){
- html('#cards',matches.slice(0,shown).map(card).join('')||'<div class="noresults"><img src="assets/cat.svg" alt=""><h3>'+(state.tab==='我的收藏'&&!saved.size?'还没有收藏游戏':'没有找到匹配的游戏')+'</h3>'+(state.tab==='我的收藏'&&!saved.size?'点击游戏名旁的爱心，把想玩的游戏留在这台设备上。':'试试其他关键词，或清除当前筛选。')+'<button class="outline" data-tab="游戏库">返回游戏库</button></div>');
+ html('#cards',matches.slice(0,shown).map(card).join('')||'<div class="noresults"><img src="assets/walking.png" alt=""><h3>'+(state.tab==='我的收藏'&&!saved.size?'还没有收藏游戏':'没有找到匹配的游戏')+'</h3>'+(state.tab==='我的收藏'&&!saved.size?'点击游戏名旁的爱心，把想玩的游戏留在这台设备上。':'试试其他关键词，或清除当前筛选。')+'<button class="outline" data-tab="游戏库">返回游戏库</button></div>');
  html('#more',matches.length>shown?'<button class="outline" data-more>加载更多　'+shown+' / '+matches.length+'</button>':'');
 }
 function pill(k,t,labelText=t,on=state[k]===t){
@@ -272,7 +279,7 @@ function detail(id,push=true){
  body+='<h3>资料来源</h3><div class="chips">'+x.links.map(u=>link(u,esc(sourceName(u)),'outline')).join('')+'</div>';
  body+='<input id="copyurl" readonly hidden aria-label="长按复制网址">';
  const url=x.play||(x.mode==='愿望单'?x.links[0]:x.vid[0]?.[3])||x.links[0];
- const action=x.play?(x.mode==='网页试玩'?'去网页试玩':x.mode==='作品下载'||x.mode==='itch 下载'?'前往下载页':x.mode):x.vid.length?'观看视频':x.mode==='愿望单'?'前往商店':x.mode==='预约'?'查看预约':'查看来源';
+ const action=x.play?(x.mode==='网页试玩'?'去网页试玩':x.mode==='作品下载'||x.mode==='itch 下载'?'前往下载页':x.mode):x.mode==='愿望单'?'前往商店':x.vid.length?'观看视频':x.mode==='预约'?'查看预约':'查看来源';
  panel('游戏详情',body,x,'<div class="entry">'+copyControl(x)+link(url,action,'primary')+'</div>');
 }
 function about(){
