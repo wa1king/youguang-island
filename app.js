@@ -227,13 +227,29 @@ function sourceName(u){
 }
 function guide(x){
  if(x.id==='g161')return '官网可能要求登录或邀请码，开放状态以项目方公告为准。';
- if(x.mode==='网页试玩')return (x.play.includes('playkit')?'在作品页选择「免下载试玩」，部分作品需登录 PlayKit 账号。':'将前往作者提供的网页。')+'网页试玩不一定支持触控，微信内无法运行时可复制体验网址到电脑浏览器。';
+ if(x.mode==='网页试玩')return (x.play.includes('playkit')?'在作品页选择「免下载试玩」，部分作品需登录 PlayKit 账号。':'将前往作者提供的网页。')+'网页试玩不一定支持触控，微信内无法运行时，可点「复制链接」选择「网页试玩地址」，再用电脑浏览器打开。';
  if(x.channel==='Steam'||x.mode==='Steam Demo')return '在电脑上用 Steam 打开。'+(x.mode==='Steam 免费'?'本体免费，游戏内可能有付费内容。':x.mode==='Steam Demo'?'这是试玩版入口。':'价格、设备与地区支持以商店为准。');
  if(x.mode==='TapTap Demo')return '前往 TapTap 查看支持的设备与客户端。部分 Demo 只支持电脑。';
  if(x.channel==='下载')return '前往作者作品页查看系统要求与下载方式。'+(x.tag.includes('Tryll Jam')?'本地模型可能需要独立显卡和较大内存。':'');
  if(x.channel==='测试申请')return '前往 Steam 关注测试状态。测试申请未必即时获批。';
  if(!x.play)return '当前没有核实可直接游玩的入口。可通过下方来源跟进开放时间。';
  return '版本和设备要求以作者页面为准。';
+}
+function videoList(videos){
+ const more=videos.length>2?'展开全部':'展开详情';
+ const rows=videos.map(([day,kind,who,url,title])=>{
+  const meta=[day,who].filter(Boolean).join('　');
+  return '<a class="videoRow" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'" title="'+esc([title,meta].join('　'))+'">'+
+   '<span class="videoKind">'+esc(kind)+'</span><span class="videoName">'+esc(title)+'</span>'+icon('arrow')+'<small>'+esc(meta)+'</small></a>';
+ }).join('');
+ return '<section class="videos"><div class="videoHead"><h3>B 站视频 <small>'+videos.length+'</small></h3>'+
+  '<button data-videos="'+more+'" aria-controls="videoRows" aria-expanded="false">'+more+'</button></div><div id="videoRows">'+rows+'</div></section>';
+}
+function copyControl(x){
+ if(!x.play)return '<button class="outline" data-copy="game">'+icon('copy')+' 复制介绍页链接</button>';
+ const address=x.play.includes('steampowered.com')?'Steam 商店':x.mode==='网页试玩'?'网页试玩地址':x.mode.includes('下载')?'作品下载页':x.mode+'页面';
+ return '<details class="copyChoice"><summary class="outline">'+icon('copy')+'复制链接</summary>'+
+  '<div class="copyOptions"><button data-copy="game">游光岛介绍页</button><button data-copy="play">'+esc(address)+'</button></div></details>';
 }
 function detail(id,push=true){
  const x=find(id);if(!x)return;
@@ -248,15 +264,14 @@ function detail(id,push=true){
  for(const [k,values] of meta)if(values.length)body+='<dt>'+k+'</dt><dd>'+values.map(esc).join('、')+'</dd>';
  body+='</dl><div class="hint">'+guide(x)+'</div>';
  if(x.home)body+='<h3>'+x.homeType+'</h3>'+link(x.home,esc(new URL(x.home).hostname));
- if(x.vid.length)body+='<h3>B 站视频</h3>'+x.vid.map(([day,label,who,u,t])=>link(u,esc(label)+' · '+esc(t)+'<small>'+esc([day,who].filter(Boolean).join('　'))+'</small>')).join('');
- if(x.acc.length)body+='<h3>作者动态</h3><div class="chips">'+x.acc.map(([label,u])=>link(u,esc(label),'outline')).join('')+'</div>';
+ if(x.acc.length)body+='<section class="authorLine"><h3>作者动态</h3><div class="chips">'+x.acc.map(([label,u])=>link(u,esc(label),'link')).join('')+'</div></section>';
+ if(x.vid.length)body+=videoList(x.vid);
  body+='<h3>继续搜索</h3><div class="chips">'+link(searchFor(x,true),'搜 B 站','outline')+link(searchFor(x,false),'搜小红书','outline')+'</div><p><small>搜索结果可能含同名内容。作者主页不代表发布过本作笔记，部分平台需要登录。</small></p>';
  body+='<h3>资料来源</h3><div class="chips">'+x.links.map(u=>link(u,esc(sourceName(u)),'outline')).join('')+'</div>';
- if(x.play)body+='<p><button class="link" data-copy="play">'+icon('copy')+'　复制体验网址</button></p>';
  body+='<input id="copyurl" readonly hidden aria-label="长按复制网址">';
  const url=x.play||(x.mode==='愿望单'?x.links[0]:x.vid[0]?.[3])||x.links[0];
  const action=x.play?(x.mode==='网页试玩'?'去网页试玩':x.mode==='作品下载'||x.mode==='itch 下载'?'前往下载页':x.mode):x.vid.length?'观看视频':x.mode==='愿望单'?'前往商店':x.mode==='预约'?'查看预约':'查看来源';
- panel('游戏详情',body,x,'<div class="entry"><button data-copy="game" class="outline">'+icon('copy')+' 复制分享链接</button>'+link(url,action,'primary')+'</div>');
+ panel('游戏详情',body,x,'<div class="entry">'+copyControl(x)+link(url,action,'primary')+'</div>');
 }
 function about(){
  panel('关于游光岛','<h2>AI 游戏图鉴</h2><p>这里以 2026 年有公开进展的游戏、测试版本和参赛原型为主，另收录腾讯 2025 年 AI 创作赛道决赛档案。日期对应页面标明的发行、测试、展示或入围节点，不一定是游戏首次曝光的时间。</p><h3>如何挑选</h3><p>「核心」指 AI 的判断、生成或自主行动直接参与玩法。「交互」包括语音输入和评分。「扩展」包含陪伴、可选功能和创作工具。「待核」收录赛事及其他线索，尚不足以确认 AI 机制。</p><p>腾讯 2025 年 AI 创作赛道的 10 款决赛作品已收录。腾讯 2026 年 AI 游戏赛道共收到 360 份作品，本站收录了公开决赛名单中的 25 款，另将《人格牌》单列为作者自述参赛项目。'+link('https://www.geekpark.net/news/374686','查看赛后报道','link')+'</p><h3>资料标记</h3><p>蓝色链接可直达已收录的视频、作者主页或官网。带放大镜的灰色链接会用游戏名在对应平台搜索。未找到直链不等于没有相关内容。玩法标签由编辑根据公开资料归纳。</p><h3>使用提示</h3><p>本站提供介绍和外部入口，不提供游戏安装包。部分游戏需登录、购买、申请测试权限或自行承担模型费用。收藏只存于当前浏览器。点击外部链接后由目标平台提供服务。</p><h3>图片与反馈</h3><p>游戏名称和画面归各权利人所有。缩略图供介绍和评论，出处见每款游戏详情。发现链接失效、资料错误或图片授权问题，请在 GitHub 留言。</p>'+link('https://github.com/wa1king/youguang-island/issues/new','提交游戏、纠错或联系移除','outline'));
@@ -293,6 +308,8 @@ $('#random').onclick=()=>{
  detail(pool[Math.floor(Math.random()*pool.length)].id);
 };
 document.addEventListener('click',async e=>{
+ const menu=dlg.querySelector('.copyChoice[open]');
+ if(menu&&!menu.contains(e.target))menu.open=false;
  let b=e.target.closest('button,a,article');if(!b)return;let d=b.dataset;
  if(d.tab)resetNav(d.tab);
  if(d.event)resetNav('赛事专题',d.event);
@@ -310,13 +327,29 @@ document.addEventListener('click',async e=>{
  }
  if('more' in d){shown+=16;renderCards()}
  if('close' in d)dismiss();
+ if(d.videos){
+  const expanded=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',String(expanded));
+  b.textContent=expanded?'收起':d.videos;
+  b.closest('.videos').classList.toggle('expanded',expanded);
+ }
  if(d.copy){
+  if(menu){menu.open=false;menu.querySelector('summary').focus({preventScroll:true})}
   const url=d.copy==='play'?find(openId).play:location.protocol==='file:'?'https://wa1king.github.io/youguang-island/?game='+openId:makeUrl(openId);
-  try{await navigator.clipboard.writeText(url);announce('链接已复制')}
+  try{await navigator.clipboard.writeText(url);announce(d.copy==='play'?'外部链接已复制':'介绍页链接已复制')}
   catch{let input=$('#copyurl');input.hidden=false;input.value=url;input.focus();input.select();announce('请长按或按 Ctrl+C 复制')}
  }
 });
-dlg.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
+dlg.addEventListener('cancel',e=>{
+ e.preventDefault();
+ const menu=dlg.querySelector('.copyChoice[open]');
+ if(menu){menu.open=false;menu.querySelector('summary').focus();return}
+ dismiss();
+});
+dlg.addEventListener('focusin',e=>{
+ const menu=dlg.querySelector('.copyChoice[open]');
+ if(menu&&!menu.contains(e.target))menu.open=false;
+});
 dlg.addEventListener('close',()=>{const n=$('#toast');if(dlg.contains(n)){document.body.append(n);n.textContent=''}if(!openId)document.title='游光岛 · AI 游戏图鉴'});
 dlg.onclick=e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)dismiss()}};
 window.addEventListener('popstate',fromLocation);

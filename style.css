@@ -268,3 +268,40 @@ body:has(dialog[open]){overflow:hidden}
 .facts dd{margin:0}
 .hint{border-radius:6px}
 @media(max-width:355px){.events .pills{gap:5px;letter-spacing:-.03em}}
+.authorLine,.videoHead{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-top:16px}
+.authorLine h3,.videoHead h3{margin:0}
+.authorLine .chips{gap:0 16px;font-size:14px}
+.authorLine .link,.videoHead button{min-height:36px}
+.videoHead{justify-content:space-between;margin-top:14px}
+.videoHead small{margin-left:4px;font-weight:400}
+.videoHead button{font-size:13px;color:var(--blue);gap:7px;padding:0 3px 0 8px}
+.videoHead button:after,.copyChoice summary:after{content:"";width:6px;height:6px;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-3px}
+.expanded .videoHead button:after,.copyChoice:not([open]) summary:after{transform:rotate(225deg);margin-top:4px}
+.videoRow{display:grid;grid-template-columns:auto minmax(0,1fr) 14px;align-items:center;column-gap:12px;min-height:36px;color:var(--blue);font-size:14px;line-height:1.5}
+.videoRow+.videoRow{border-top:1px solid var(--line)}
+.videoRow svg{width:14px;height:14px}
+.videoKind{color:var(--muted);font-size:13px}
+.videoName{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.videoRow small,.videos:not(.expanded) .videoRow:nth-child(n+3){display:none}
+.expanded .videoRow{align-items:start;padding:8px 0;row-gap:2px}
+.expanded .videoRow svg{margin-top:4px}
+.expanded .videoName{white-space:normal}
+.expanded .videoRow small{display:block;grid-column:2/-1;font-size:12px}
+.copyChoice{position:relative}
+.copyChoice summary{list-style:none;cursor:pointer;user-select:none;gap:9px}
+.copyChoice summary::-webkit-details-marker{display:none}
+.copyChoice summary:focus-visible{outline:3px solid #ed9016;outline-offset:2px}
+.copyOptions{position:absolute;bottom:calc(100% + 8px);left:0;background:white;border:1px solid var(--line);box-shadow:0 4px 20px #1020501f;border-radius:8px;padding:4px;width:max-content;min-width:156px}
+.copyOptions button{width:100%;padding:10px 14px;min-height:44px;font-size:14px;border-radius:4px}
+.copyOptions button:hover,.copyOptions button:focus-visible{background:var(--pale)}
+#copyurl{width:100%;scroll-margin-bottom:100px}
+@media(max-width:670px){
+ .copyChoice summary{padding:11px 12px;font-size:14px}
+ .authorLine{gap:4px 16px}
+ .authorLine .chips{gap:0 12px}
+ .videoRow{min-height:40px;column-gap:8px}
+}
+@media(max-width:370px){
+ .authorLine .link{font-size:13px}.authorLine{column-gap:10px}
+ .copyChoice summary{font-size:13px}.copyChoice summary svg{display:none}
+}
