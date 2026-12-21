@@ -144,6 +144,8 @@ body:has(dialog[open]){overflow:hidden}
 .chips,.tags{gap:8px;flex-wrap:wrap}
 .panelbody p{margin:12px 0;line-height:1.8;color:var(--ink)}
 .panelbody small,.caption{color:var(--muted);font-size:13px}
+.credits{display:flex;align-items:baseline;gap:2px 14px;flex-wrap:wrap;color:var(--muted);font-size:13px;line-height:1.9}
+.credits a{align-items:center}
 .detailpic{background:#132443;display:block;max-height:330px;width:100%;object-fit:contain;border-radius:12px;margin:17px 0 7px}
 .entry{gap:10px;margin:16px 0 0;position:sticky;bottom:0;padding:13px 22px calc(13px + env(safe-area-inset-bottom));background:var(--surface);box-shadow:0 -5px 20px #213a640c;border-top:1px solid var(--line)}
 .entry .primary{flex:1}

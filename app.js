@@ -90,7 +90,7 @@ function selectList(s){
   if([s.ai,s.genre].some(t=>t!=='全部'&&!x.facets.includes(t)))return false;
   if(s.mode!=='全部'&&s.mode!==x.channel||s.kind!=='全部'&&s.kind!==x.kind||s.cat!=='全部'&&s.cat!==x.cat||!matchTopic(x,s.topic))return false;
   if(s.q.trim()){
-   let hay=[x.n,x.alias,x.dev,x.desc,x.cat,x.short,x.mode,x.kind,x.home,...x.facets,...x.tag,...x.tag.map(label),...x.vid.flat(),...x.acc.flat(),...socialFilters.filter(t=>hasMedia(x,t))].join(' ').toLowerCase();
+   let hay=[x.n,x.alias,x.dev,x.desc,x.keywords,x.cat,x.short,x.mode,x.kind,x.home,...x.facets,...x.tag,...x.tag.map(label),...x.vid.flat(),...x.acc.flat(),...socialFilters.filter(t=>hasMedia(x,t))].join(' ').toLowerCase();
    if(!s.q.trim().toLowerCase().split(/\s+/).every(q=>hay.includes(q)))return false;
   }
   return true;
@@ -224,7 +224,7 @@ function guide(x){
  if(x.mode==='TapTap Demo')return '前往 TapTap 查看支持的设备与客户端。部分 Demo 只支持电脑。';
  if(x.channel==='下载')return '前往作者作品页查看系统要求与下载方式。'+(x.tag.includes('Tryll Jam')?'本地模型可能需要独立显卡和较大内存。':'');
  if(x.channel==='测试申请')return '前往 Steam 关注测试状态。测试申请未必即时获批。';
- if(!x.play)return '当前没有核实可直接游玩的入口。可通过下方来源跟进开放时间。';
+ if(!x.play)return '暂未找到公开试玩入口。可查看原始资料，了解作品进展。';
  return '版本和设备要求以作者页面为准。';
 }
 function videoList(videos){
@@ -250,8 +250,19 @@ function detail(id,push=true){
  document.title=x.n+' · walking游戏站';
  let body='<h2>'+esc(x.n)+'</h2><small>'+esc([x.dev,x.date,x.stage].filter(Boolean).join('　·　'))+'</small>';
  if(x.alias)body+='<p class="caption">参赛名或别名　'+esc(x.alias)+'</p>';
- if(x.pic)body+='<img class="detailpic" src="'+thumb(x)+'" alt="'+esc(x.n)+'"><div class="caption">'+esc(x.note||'作品画面')+' · '+link(x.links[0],esc(sourceName(x.links[0])),'link')+'</div>';
- body+='<p>'+esc(x.desc)+'</p><dl class="facts">';
+ const refs=x.refs||[[sourceName(x.links[0]),x.links[0]]];
+ const cited=new Set(refs.map(([,url])=>url));
+ const sameSource=x.pic&&cited.has(x.links[0]);
+ if(x.pic){
+  body+='<img class="detailpic" src="'+thumb(x)+'" alt="'+esc(x.n)+'">';
+  const credit=sameSource?'':link(x.links[0],esc(sourceName(x.links[0])),'link');
+  const caption=[esc(x.note||''),credit].filter(Boolean).join(' · ');
+  if(caption)body+='<div class="caption">'+caption+'</div>';
+  cited.add(x.links[0]);
+ }
+ body+=x.desc.split('\n').map(p=>'<p>'+esc(p)+'</p>').join('');
+ const labelText=x.refType||(sameSource?'图文来源':'玩法来源');
+ body+='<div class="credits"><span>'+labelText+'</span>'+refs.map(([title,u])=>link(u,esc(title),'link')).join('')+'</div><dl class="facts">';
  const meta=[['玩法',[x.cat,...x.facets]],['AI 参与',[x.kind]],['收录',x.tag.map(label)]];
  for(const [k,values] of meta)if(values.length)body+='<dt>'+k+'</dt><dd>'+values.map(esc).join('、')+'</dd>';
  body+='</dl><div class="hint">'+guide(x)+'</div>';
@@ -259,9 +270,10 @@ function detail(id,push=true){
  if(x.acc.length)body+='<section class="authorLine"><h3>作者动态</h3><div class="chips">'+x.acc.map(([label,u])=>link(u,esc(label),'link')).join('')+'</div></section>';
  if(x.vid.length)body+=videoList(x.vid);
  body+='<h3>继续搜索</h3><div class="chips">'+link(searchFor(x,true),'搜 B 站','outline')+link(searchFor(x,false),'搜小红书','outline')+'</div><p><small>搜索结果可能含同名内容。作者主页不代表发布过本作笔记，部分平台需要登录。</small></p>';
- body+='<h3>资料来源</h3><div class="chips">'+x.links.map(u=>link(u,esc(sourceName(u)),'outline')).join('')+'</div>';
+ const extra=x.links.filter(u=>!cited.has(u)&&u!==x.home);
+ if(extra.length)body+='<h3>相关资料</h3><div class="chips">'+extra.map(u=>link(u,esc(sourceName(u)),'outline')).join('')+'</div>';
  body+='<input id="copyurl" readonly hidden aria-label="长按复制网址">';
- const url=x.play||(x.mode==='愿望单'?x.links[0]:x.vid[0]?.[3])||x.links[0];
+ const url=x.play||(x.mode==='愿望单'?x.links[0]:x.vid[0]?.[3])||refs[0][1];
  const action=x.play?(x.mode==='网页试玩'?'去网页试玩':x.mode==='作品下载'||x.mode==='itch 下载'?'前往下载页':x.mode):x.mode==='愿望单'?'前往商店':x.vid.length?'观看视频':x.mode==='预约'?'查看预约':'查看来源';
  panel('游戏详情',body,x,'<div class="entry">'+copyControl(x)+link(url,action,'primary')+'</div>');
 }
